@@ -65,8 +65,8 @@ export function clientIp(req) {
 export function hashIp(ip) {
   return createHash("sha256").update(env("IP_HASH_SECRET") + ":" + ip).digest("hex");
 }
-export async function consumeRateLimit(req, limit, windowSeconds) {
-  const key = hashIp(clientIp(req));
+export async function consumeRateLimit(req, limit, windowSeconds, scope = "global") {
+  const key = hashIp(`${scope}:${clientIp(req)}`);
   const result = await supabase("rpc/consume_rate_limit", {
     method: "POST",
     body: JSON.stringify({ p_bucket_key: key, p_limit: limit, p_window_seconds: windowSeconds }),
