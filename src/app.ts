@@ -21,17 +21,33 @@ const usd = (n: number) => n.toLocaleString("en-US", {
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+let restoredInferredFields: string[][] = [];
 function load(): Line[] {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return [{ ...blank }];
-    const saved = parseIntake(JSON.stringify({ lines: JSON.parse(raw) }), ids);
-    if (saved.ok) return saved.lines.map(({ inferred: _inferred, ...line }) => line);
+    const stored = JSON.parse(raw);
+    // Accept the previous array-only localStorage format and the review-safe format.
+    const storedLines = Array.isArray(stored) ? stored : stored.lines;
+    if (!Array.isArray(storedLines)) return [{ ...blank }];
+    const storedInferred = !Array.isArray(stored) && Array.isArray(stored.inferredFields)
+      ? stored.inferredFields : [];
+    const withMarkers = storedLines.map((line, index) => ({
+      ...line,
+      inferred: Array.isArray(storedInferred[index]) ? storedInferred[index] : [],
+    }));
+    const saved = parseIntake(JSON.stringify({ lines: withMarkers }), ids);
+    if (saved.ok) {
+      restoredInferredFields = saved.lines.map((line) => line.inferred);
+      needsReview = !Array.isArray(stored) && stored.needsReview === true;
+      return saved.lines.map(({ inferred: _inferred, ...line }) => line);
+    }
   } catch { /* storage is optional */ }
   return [{ ...blank }];
 }
 let lines = load();
-let inferredFields: string[][] = [];
+let inferredFields: string[][] = restoredInferredFields;
+if (needsReview) confirmAiButton.hidden = false;
 
 const mark = (i: number, field: keyof Line) =>
   inferredFields[i]?.includes(field) ? '<span class="inferred">AI inferred · review</span>' : "";
@@ -213,7 +229,7 @@ confirmAiButton.addEventListener("click", () => {
   update();
 });
 function update() {
-  try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch { /* local persistence is optional */ }
+  try { localStorage.setItem(KEY, JSON.stringify({ lines, inferredFields, needsReview })); } catch { /* local persistence is optional */ }
   renderResults();
 }
 form.addEventListener("submit", (event) => event.preventDefault());
