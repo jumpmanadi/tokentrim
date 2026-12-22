@@ -1,4 +1,4 @@
-import { consumeRateLimit, json, method, readJson, supabase, validateEmail } from "./_lib/config.mjs";
+import { consumeRateLimit, env, json, method, readJson, supabase, validateEmail } from "./_lib/config.mjs";
 
 const allowedSpendBands = ["under-100", "100-1000", "1000-5000", "5000-20000", "20000-plus", "prefer-not-to-say"];
 const clean = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : null;
@@ -30,7 +30,7 @@ export default async function handler(req, res) {
         wants_price_alert: body.wantsPriceAlert === true,
       }),
     });
-    const base = (process.env.APP_BASE_URL || `https://${req.headers.host}`).replace(/\/$/, "");
+    const base = env("APP_BASE_URL").replace(/\/$/, "");
     const reportUrl = `${base}/r/${reportId}`;
     let emailSent = false;
     if (process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL) {
