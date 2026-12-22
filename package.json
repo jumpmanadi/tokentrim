@@ -6,6 +6,8 @@
   "scripts": {
     "test": "node --experimental-strip-types --test src/engine.test.ts src/intake.test.ts",
     "build": "node build.mjs",
+    "typecheck": "npx --yes --package typescript@5.8.3 tsc --noEmit -p tsconfig.json",
+    "lint": "npm run build && npx --yes --package eslint@8.57.1 eslint dist/*.js build.mjs --no-eslintrc --env browser,es2022,node --parser-options '{\"ecmaVersion\":\"latest\",\"sourceType\":\"module\"}' --rule 'no-unused-vars:warn' --rule 'no-unreachable:error'",
     "start": "npm run build && python3 -m http.server -d dist 3000"
   }
 }
