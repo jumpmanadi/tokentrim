@@ -26,7 +26,7 @@ This checklist separates code committed to the repository from features verified
 - [ ] BUILD_LOG.md — one truthful entry per day. Day 1 is recorded from 2026-12-22; remaining days are future placeholders and must be completed after actual work.
 - [ ] RETRO.md — a factual draft exists; prompt-breakage example and personal self-ratings still need the student's own verified experience.
 - [x] TESTS.md — 34 unit tests (18 cost-engine, 9 intake-parser, 7 report/privacy).
-- [x] .github/workflows/ci.yml — lint, TypeScript check, tests and build; the latest run still needs verification after the final commit.
+- [x] .github/workflows/ci.yml — runs dependency installation, lint, TypeScript check, unit tests and build on every push/PR to main. Check the Actions tab for the status on the current HEAD.
 - [ ] PRICING_SOURCES.md — official source URLs, per-model values and pricing interactions are documented; exact API access, model availability, storage fees and price changes still require rechecking before submission.
 - [ ] MODEL_TIERS.md — task-specific provider-doc evidence and vectors are documented; the matrix remains provisional until benchmark scores or representative prompt evaluations are collected.
 - [x] PROMPTS.md.
