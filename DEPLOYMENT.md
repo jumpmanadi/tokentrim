@@ -20,27 +20,30 @@ The migration creates the public-safe report table, private lead table, hashed-I
 
 Never use a `NEXT_PUBLIC_` prefix for these values.
 
-## 3. Configure Vercel
+## 3. Vercel project (already deployed)
 
-1. Open Vercel and choose **Add New → Project**.
-2. Import `jumpmanadi/tokentrim` from GitHub.
-3. Select the **Other** framework preset.
-4. Set Build Command to `npm run build` and Output Directory to `dist`.
-5. Set the Node.js version to 22.x (the repository also includes `.nvmrc`).
-6. Add all variables below under Project Settings → Environment Variables for Production and Preview as needed.
-7. Deploy.
+The GitHub-linked project is already created and has a READY production deployment:
+
+- Production URL: `https://tokentrim-tox23veer-7356.vercel.app`
+- Repository: `jumpmanadi/tokentrim`, branch `main`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Node.js: `22.x`
+- Serverless function region: `bom1` (Mumbai)
+
+Open Vercel Project → Settings → Environment Variables and add the four remaining values below for Production and Preview. The project already has `SUPABASE_URL`, `APP_BASE_URL`, and `IP_HASH_SECRET`.
 
 | Variable | Value |
 |---|---|
-| `SUPABASE_URL` | Your Supabase project URL |
+| `SUPABASE_URL` | Already configured: `https://bdksncllxkxokipzxgcp.supabase.co` |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service-role secret |
 | `OPENAI_API_KEY` | Server-side OpenAI API key |
 | `RESEND_API_KEY` | Resend API key |
 | `RESEND_FROM_EMAIL` | For example `TokenTrim <reports@your-verified-domain.com>` |
-| `APP_BASE_URL` | The final canonical Vercel URL, including `https://` |
-| `IP_HASH_SECRET` | Random secret string of at least 32 characters |
+| `APP_BASE_URL` | Already configured: `https://tokentrim-tox23veer-7356.vercel.app` |
+| `IP_HASH_SECRET` | Already configured as a Vercel sensitive variable |
 
-Redeploy after changing environment variables. Set `APP_BASE_URL` to the actual deployed URL, not a placeholder.
+Do not send secrets in ChatGPT or commit them to GitHub. Redeploy after adding the remaining variables.
 
 ## 4. Verify the live application
 
