@@ -45,8 +45,8 @@ function renderForm() {
   form.innerHTML = lines.map((_, i) => `<fieldset><legend>Workload ${i + 1}</legend><div class="grid">
     ${select(i, "modelId", "Current model", ids)}
     ${num(i, "requests", "Requests per month", 1, 1e10)}
-    ${num(i, "inputTokens", "Input tokens per request", 1, 2e6)}
-    ${num(i, "outputTokens", "Output tokens per request", 0, 2e5)}
+    ${num(i, "inputTokens", "Input tokens per request (max 100k)", 1, 100_000)}
+    ${num(i, "outputTokens", "Output tokens per request (max 16k)", 0, 16_000)}
     ${select(i, "task", "Task type", ["chat", "classification", "summarisation", "code", "rag", "agentic"])}
     ${select(i, "quality", "Quality requirement", ["frontier", "good-enough", "cheapest"])}
     ${num(i, "prefixShare", "Repeated input (%)", 0, 100, 100)}
