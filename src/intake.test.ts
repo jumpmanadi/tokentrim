@@ -33,3 +33,12 @@ test("rejects more than ten workload lines", () => {
   assert.equal(result.ok, false);
 });
 test("rejects an empty workload list", () => assert.equal(parseIntake('{"lines":[]}', ids).ok, false));
+
+test("accepts maximum supported input and output token values", () => {
+  const parsed = parseIntake(json({ ...valid, inputTokens: 100000, outputTokens: 16000 }), ids);
+  assert.equal(parsed.ok, true);
+});
+test("rejects input and output values above calculator limits", () => {
+  assert.equal(parseIntake(json({ ...valid, inputTokens: 100001 }), ids).ok, false);
+  assert.equal(parseIntake(json({ ...valid, outputTokens: 16001 }), ids).ok, false);
+});
