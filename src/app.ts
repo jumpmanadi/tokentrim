@@ -20,6 +20,14 @@ const usd = (n: number) => n.toLocaleString("en-US", {
 });
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+const providerName = (id: string) =>
+  id.startsWith("claude-") ? "Anthropic" :
+  id.startsWith("gemini-") ? "Google Gemini" :
+  id.startsWith("mistral-") ? "Mistral" :
+  id.startsWith("deepseek-") ? "DeepSeek" :
+  id.startsWith("openai/") || id.startsWith("qwen/") ? "Groq" :
+  id.startsWith("gpt-") ? "OpenAI" : "Unknown provider";
+const modelLabel = (id: string) => `${providerName(id)} · ${id}`;
 
 let restoredInferredFields: string[][] = [];
 function load(): Line[] {
@@ -53,7 +61,7 @@ const mark = (i: number, field: keyof Line) =>
   inferredFields[i]?.includes(field) ? '<span class="inferred">AI inferred · review</span>' : "";
 const select = (i: number, f: keyof Line, label: string, options: string[]) =>
   `<label>${label}${mark(i, f)}<select data-i="${i}" data-f="${f}">${options.map((o) =>
-    `<option value="${escapeHtml(o)}"${o === lines[i]![f] ? " selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select></label>`;
+    `<option value="${escapeHtml(o)}"${o === lines[i]![f] ? " selected" : ""}>${escapeHtml(f === "modelId" ? modelLabel(o) : o)}</option>`).join("")}</select></label>`;
 const num = (i: number, f: keyof Line, label: string, min: number, max: number, scale = 1) =>
   `<label>${label}${mark(i, f)}<input type="number" inputmode="decimal" data-i="${i}" data-f="${f}" data-scale="${scale}" min="${min}" max="${max}" step="any" value="${Number(lines[i]![f]) * scale}" required></label>`;
 
@@ -143,11 +151,11 @@ function renderResults() {
           : report.savings.downgrade < 0 ? "The chosen model tier is above your current model's supported quality tier; this recommendation protects the requested quality."
           : report.savings.downgrade > 0 ? "Lowest estimated cost among the eligible models in the selected quality tier."
           : "No cheaper eligible model was found in the current catalogue.";
-        return `<article><h3>Workload ${i + 1}</h3><p><strong>${escapeHtml(line.modelId)}</strong> at ${usd(report.current)}/month → <strong>${plan}</strong> at ${usd(report.optimised)}/month</p><p class="muted">${reason}</p>
+        return `<article><h3>Workload ${i + 1}</h3><p><strong>${escapeHtml(modelLabel(line.modelId))}</strong> at ${usd(report.current)}/month → <strong>${escapeHtml(plan)}</strong> at ${usd(report.optimised)}/month</p><p class="muted">${reason}</p>
         <h4>Top model options in selected tier</h4><ul class="options">${report.options.map((id) => {
           const model = models.find((entry) => entry.id === id)!;
           const monthly = analyse({ ...line, modelId: id }, [model]).current;
-          return `<li>${escapeHtml(id)} — ${usd(monthly)}/month; provisional tier ${model.tiers[line.task]}/3. Trade-off: validate quality and latency with your own prompts.</li>`;
+          return `<li>${escapeHtml(modelLabel(id))} — ${usd(monthly)}/month; provisional tier ${model.tiers[line.task]}/3. Trade-off: validate quality and latency with your own prompts.</li>`;
         }).join("")}</ul></article>`;
       }).join("")}
       <p class="muted"><small>Illustrative estimates. Assumes ${Math.round(CACHE_HIT_RATE * 100)}% cache hit rate, a ${Math.round(ROUTE_SHARE * 100)}% easy-request routing split when applicable, and a hypothetical 20% committed-capacity discount. These are not quotes or guarantees. Some catalogue entries and quality tiers remain provisional; check provider sources before changing production traffic.</small></p>
