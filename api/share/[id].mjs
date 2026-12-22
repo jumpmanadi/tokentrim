@@ -1,4 +1,4 @@
-import { json, method, supabase } from "../_lib/config.mjs";
+import { env, json, method, supabase } from "../_lib/config.mjs";
 import { shareHtml } from "../_lib/report.mjs";
 
 export default async function handler(req, res) {
@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   try {
     const rows = await supabase(`reports?id=eq.${id}&select=id,public_payload`);
     if (!rows?.[0]) return json(res, 404, { error: "Report not found" });
-    const base = process.env.APP_BASE_URL || `https://${req.headers.host}`;
+    const base = env("APP_BASE_URL");
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=600");
