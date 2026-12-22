@@ -95,10 +95,16 @@ export function analyse(line: Line, models: Model[]) {
   const stay: Part[] = [{ model: current, share: 1 }];
   const baseline = cost(line, stay, false, false);
   const best = options[0];
-  const downgraded = best && price(best) < baseline ? [{ model: best, share: 1 }] : stay;
+  const currentMeetsQuality = current.tiers[line.task] >= MIN_TIER[line.quality];
+  // Never recommend keeping an under-qualified current model just because it is cheaper.
+  const changeModel = best && (
+    (!currentMeetsQuality && best.id !== current.id) || price(best) < baseline
+  );
+  const downgraded = changeModel ? [{ model: best!, share: 1 }] : stay;
   const afterDowngrade = cost(line, downgraded, false, false);
   let parts = downgraded;
-  if (line.quality === "frontier" && downgraded === stay) {
+  // Routing is safe only when the retained current model already meets the requested tier.
+  if (line.quality === "frontier" && currentMeetsQuality && downgraded === stay) {
     const small = [...models]
       .filter((m) => m.tiers[line.task] >= 2)
       .sort((a, b) => price(a) - price(b))[0];
