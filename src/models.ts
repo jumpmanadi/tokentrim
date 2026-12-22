@@ -2,7 +2,7 @@ import type { Model, Task, Tier } from "./engine.ts";
 
 // Prices are USD per 1M tokens. Quality tiers are per-task provisional judgments.
 // Verify every provider price/cache/batch rule before each release.
-export const PRICES_CHECKED = "2026-12-22 (Gemini 3.8 Flash rate auto-updates 2027-01-01)";
+export const PRICES_CHECKED = "2026-12-22 (Gemini 3.8 Flash rate auto-updates 2027-01-01; Gemini 4 cache writes update 2027-01-12)";
 const tasks: Task[] = ["chat", "classification", "summarisation", "code", "rag", "agentic"];
 type TierVector = [Tier, Tier, Tier, Tier, Tier, Tier];
 type Row = [string, number, number, number?, number?];
@@ -61,12 +61,15 @@ const toTaskTiers = (id: string): Record<Task, Tier> => {
 };
 
 const postJan2027 = Date.now() >= Date.UTC(2027, 0, 1);
-export const models: Model[] = rows.map(([id, baseInput, baseOutput, baseCacheRead, cacheWrite]) => {
-  // Google has published a scheduled Gemini 3.8 Flash price change on 2027-01-01.
+const postGemini4CacheChange = Date.now() >= Date.UTC(2027, 0, 12);
+export const models: Model[] = rows.map(([id, baseInput, baseOutput, baseCacheRead, baseCacheWrite]) => {
+  // Google has published scheduled Gemini 3.8 Flash and Gemini 4 pricing changes.
   const futureGeminiPrice = id === "gemini-3.8-flash" && postJan2027;
+  const futureGemini4CacheWrite = id === "gemini-4-carbon" && postGemini4CacheChange;
   const input = futureGeminiPrice ? 1.5 : baseInput;
   const output = futureGeminiPrice ? 7.5 : baseOutput;
   const cacheRead = futureGeminiPrice ? 0.15 : baseCacheRead;
+  const cacheWrite = futureGemini4CacheWrite ? baseInput * 1.25 : baseCacheWrite;
   return {
   id, tiers: toTaskTiers(id), input, output, cacheRead, cacheWrite,
   // Groq's documented Batch models include GPT-OSS 20B/120B, but not Qwen 3.8 27B.
