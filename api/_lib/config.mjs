@@ -44,12 +44,17 @@ export function env(name) {
 }
 export async function supabase(path, options = {}) {
   const base = env("SUPABASE_URL").replace(/\/$/, "");
-  const key = env("SUPABASE_SERVICE_ROLE_KEY");
+  // Prefer the current Supabase Secret API key. Legacy service_role JWT remains
+  // supported until the project completes its API-key migration.
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!key) throw new Error("Server is not configured: SUPABASE_SECRET_KEY");
+  const isNewSecretKey = key.startsWith("sb_secret_");
   const response = await fetch(`${base}/rest/v1/${path}`, {
     ...options,
     headers: {
       apikey: key,
-      Authorization: `Bearer ${key}`,
+      // New sb_secret keys are not JWTs and must not be sent as Bearer tokens.
+      ...(isNewSecretKey ? {} : { Authorization: `Bearer ${key}` }),
       "Content-Type": "application/json",
       ...(options.headers || {}),
     },
