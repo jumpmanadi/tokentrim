@@ -6,7 +6,7 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "test": "node --experimental-strip-types --test src/engine.test.ts src/intake.test.ts",
+    "test": "node --experimental-strip-types --test src/engine.test.ts src/intake.test.ts api/*.test.mjs",
     "build": "node build.mjs",
     "typecheck": "npx --yes --package typescript@5.8.3 tsc --noEmit -p tsconfig.json",
     "lint": "npm run build && npx --yes --package eslint@8.57.1 eslint dist/*.js build.mjs --no-eslintrc --env browser,es2022,node --parser-options '{\"ecmaVersion\":\"latest\",\"sourceType\":\"module\"}' --rule 'no-unused-vars:warn' --rule 'no-unreachable:error'",
