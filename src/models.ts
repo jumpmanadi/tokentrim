@@ -65,9 +65,10 @@ export const models: Model[] = rows.map(([id, input, output, cacheRead, cacheWri
   // Groq's documented Batch models include GPT-OSS 20B/120B, but not Qwen 3.8 27B.
   // DeepSeek's current API pricing page has no batch pricing.
   batchDiscount:
-    id.startsWith("deepseek") || id === "qwen/qwen3.8-27b" ? 0 :
-    id.startsWith("openai/gpt-oss") || id.startsWith("mistral-") ? 0.5 :
-    id.startsWith("gpt-") || id.startsWith("claude-") ? 0.5 : 0,
-  // Groq batch pricing does not stack with automatic prompt-cache discounts.
-  batchStacksWithCache: !id.startsWith("openai/gpt-oss"),
+    id.startsWith("deepseek") || id === "qwen/qwen3.8-27b" ? 0 : 0.5,
+  // Official docs confirm Groq does not stack; keep Mistral conservative until
+  // its cache/batch interaction is explicitly documented. OpenAI, Anthropic,
+  // and Gemini pricing tables show batch rates for cached tokens too.
+  batchStacksWithCache:
+    !id.startsWith("openai/gpt-oss") && !id.startsWith("mistral-"),
 }));
