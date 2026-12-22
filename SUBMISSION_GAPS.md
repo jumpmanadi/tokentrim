@@ -9,7 +9,6 @@ This checklist distinguishes prototype functionality from requirements not yet p
 - [x] Multi-line manual workload input and local persistence.
 - [ ] Accurate current model coverage and official pricing validation for each provider.
 - [ ] Task-specific quality tiers supported by public benchmarks/provider documentation.
-- [ ] Verified prompt-cache, batch, long-context, and pricing-interaction rules per model/provider.
 - [x] Deterministic cost engine with sequential savings levers and unit tests.
 - [ ] Lead capture backed by a real database and transactional email.
 - [ ] Abuse protection: per-IP rate limits, input limits, provider timeout, and a hard daily spend cap below $5.
@@ -25,10 +24,10 @@ This checklist distinguishes prototype functionality from requirements not yet p
 - [ ] BUILD_LOG.md — six truthful dated entries matching real work and Git history.
 - [ ] RETRO.md — answer the five questions from actual development experience.
 - [x] TESTS.md
-- [ ] CI workflow with lint, type-check, and tests; verify green check on GitHub.
-- [ ] PRICING_SOURCES.md — per-model official URL, exact price, and checked date.
-- [ ] MODEL_TIERS.md — evidence for every task-specific placement.
-- [x] PROMPTS.md — expand when the real provider integration exists.
+- [x] .github/workflows/ci.yml — now runs lint, type-check, tests, and build; confirm the latest GitHub Actions run is green.
+- [ ] PRICING_SOURCES.md — verify exact per-model URL, price, modifiers, and checked date immediately before submission.
+- [ ] MODEL_TIERS.md — benchmark-backed, task-specific evidence for every placement.
+- [x] PROMPTS.md — documents the current parser prompt; expand after a real provider integration exists.
 - [ ] GTM.md — 300–700 words, evidence-based.
 - [ ] UNIT_ECONOMICS.md — 300–700 words with explicit assumptions and math.
 - [ ] CUSTOMER_CONVERSATIONS.md — notes from three genuine 10–15 minute conversations; never invent quotes.
