@@ -85,7 +85,7 @@ RLS is enabled; no anon/authenticated access policies are created. The service-r
 
 All prices are intended to be USD per one million tokens. Exact model rates, context tiers, cache TTL and write costs, batch availability, reasoning-token treatment and regional surcharges change over time. The catalogue is documented in PRICING_SOURCES.md; task-specific quality evidence is incomplete and documented in MODEL_TIERS.md. Test recommendations against your own prompts before changing production routing.
 
-The 20% committed-capacity discount and 30% easy-traffic routing share are assignment assumptions, not a quote or offer from the fictional Meterline company. Cache-hit and savings figures are estimates.
+The calculator currently caps each workload at 100,000 input tokens and 16,000 output tokens per request to avoid applying base rates outside common long-context/output pricing tiers. Models may have different context and output ceilings; this is a conservative product limit, not a provider maximum. The 20% committed-capacity discount and 30% easy-traffic routing share are assignment assumptions, not a quote or offer from the fictional Meterline company. Cache-hit and savings figures are estimates.
 
 ## Required assignment evidence still to supply
 
