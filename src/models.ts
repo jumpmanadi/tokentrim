@@ -23,7 +23,7 @@ const rows: Row[] = [
   ["mistral-5-flash", 2, 0.21, 0.6, 0.025],
   ["mistral-small-4-0-26-03", 1, 0.15, 0.6],
   ["mistral-5-nano", 1, 0.105, 0.3, 0.0125],
-  ["deepseek-v4-pro", 1, 1.32, 3.96, 0.044],
+  ["deepseek-v4-pro", 3, 1.32, 3.96, 0.044],
   ["deepseek-flash", 2, 0.3, 1.2, 0.006],
   ["openai/gpt-oss-120b", 3, 0.33, 0.71, 0.17],
   ["qwen/qwen3.8-27b", 2, 0.8, 4],
