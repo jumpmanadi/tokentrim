@@ -7,7 +7,7 @@ TokenTrim is a multi-workload LLM cost estimator. Engineers enter model, request
 - Responsive workload calculator with browser persistence and add/remove workload lines.
 - Plain-English intake through a server-side OpenAI Responses API call using strict JSON Schema output. Extracted fields are marked as inferred and must be reviewed and confirmed before cost calculation.
 - Deterministic TypeScript cost engine; LLM output never calculates cost.
-- Unit tests for cost arithmetic, lever reconciliation, model quality constraints, intake validation, report privacy, and HTML rendering.
+- 33 unit tests covering cost arithmetic, lever reconciliation, model quality constraints, token limits, intake validation, report privacy, and HTML rendering.
 - Supabase-backed public reports and private leads, endpoint-scoped per-IP rate limits, and a server-side daily AI budget reservation capped at $5.
 - Resend email delivery when configured.
 - UUID public report pages with Open Graph/Twitter metadata and a dynamically generated 1200×630 PNG.
@@ -64,6 +64,8 @@ RLS is enabled; no anon/authenticated access policies are created. The service-r
 
 ## Vercel deployment
 
+For a step-by-step checklist, see [DEPLOYMENT.md](DEPLOYMENT.md).
+
 1. Push this repository to GitHub and import jumpmanadi/tokentrim into Vercel.
 2. Select the Other framework preset; keep build command npm run build and output directory dist.
 3. Add every variable from .env.example to Vercel Project → Settings → Environment Variables for Production and Preview as appropriate.
@@ -83,7 +85,7 @@ RLS is enabled; no anon/authenticated access policies are created. The service-r
 
 ## Cost and quality assumptions
 
-All prices are intended to be USD per one million tokens. Exact model rates, context tiers, cache TTL and write costs, batch availability, reasoning-token treatment and regional surcharges change over time. The catalogue is documented in PRICING_SOURCES.md; task-specific quality evidence is incomplete and documented in MODEL_TIERS.md. Test recommendations against your own prompts before changing production routing.
+All prices are intended to be USD per one million tokens. The Google Gemini 3.8 Flash base rates update automatically in the model catalogue on 2027-01-01, and Gemini 4 Carbon cache-write pricing updates on 2027-01-12, based on the official published schedule. Exact model rates, context tiers, cache TTL and write costs, batch availability, reasoning-token treatment and regional surcharges change over time. The catalogue is documented in PRICING_SOURCES.md; task-specific quality evidence is incomplete and documented in MODEL_TIERS.md. Test recommendations against your own prompts before changing production routing.
 
 The calculator currently caps each workload at 100,000 input tokens and 16,000 output tokens per request to avoid applying base rates outside common long-context/output pricing tiers. Models may have different context and output ceilings; this is a conservative product limit, not a provider maximum. The 20% committed-capacity discount and 30% easy-traffic routing share are assignment assumptions, not a quote or offer from the fictional Meterline company. Cache-hit and savings figures are estimates.
 
