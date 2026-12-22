@@ -1,6 +1,6 @@
 # Build log
 
-**Integrity note:** GitHub's accessible commit history for this repository currently shows commits dated 2026-12-22 only. The remaining five days below are future placeholders, not completed work. Replace each placeholder only after that day's work is actually performed. Do not submit the placeholders as completed entries.
+**Integrity note:** GitHub's accessible commit history for this repository currently shows commits dated 2026-12-22 only. Day 1 records work actually performed on that date; hours were not tracked. Confirm that 2026-12-22 is the assignment's actual release/start date before submitting. The remaining five days below are future placeholders, not completed work. Replace each placeholder only after that day's work is performed and use the actual dates in the six-day assignment window. Do not submit placeholders as completed entries.
 
 ## Day 1 — 2026-12-22
 **Hours worked:** Not recorded here; enter your actual hands-on hours before submission.
