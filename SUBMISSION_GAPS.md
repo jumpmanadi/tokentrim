@@ -16,9 +16,11 @@ This checklist separates code committed to the repository from features verified
 - [x] Dynamic 1200×630 PNG OG endpoint and OG/X metadata.
 - [x] High-savings contact opt-in and low-savings future-price-alert interest flag. Automated price-change emails are not yet implemented.
 - [x] Supabase project provisioned in Mumbai; both database migrations applied; four tables verified with RLS enabled; function grants verified; Supabase security scan reports no findings.
-- [ ] Configure OpenAI, Resend and Vercel environment variables and run live end-to-end API tests.
+- [ ] Add the remaining server-only variables in Vercel: SUPABASE_SERVICE_ROLE_KEY, OPENAI_API_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL. SUPABASE_URL, APP_BASE_URL and IP_HASH_SECRET are already configured.
+- [ ] Run live end-to-end API tests after credentials are added.
 - [ ] Lighthouse mobile score verification: performance 85+, accessibility 90+, best practices 90+.
-- [ ] Real Vercel production deployment and public URL.
+- [x] Vercel project linked to jumpmanadi/tokentrim; production deployment READY at https://tokentrim-tox23veer-7356.vercel.app. Node 22.x and serverless functions in Mumbai (bom1).
+- [ ] Verify all server-side API routes against configured external credentials and test the live workflows.
 
 ## Required root deliverables
 
@@ -45,8 +47,8 @@ This checklist separates code committed to the repository from features verified
 2. Add every variable in `.env.example` to Vercel Project Settings → Environment Variables. Keep service-role and provider keys server-side; never put secrets in Git or browser code.
 3. Create an OpenAI API key with access to the pinned intake model.
 4. Verify a sender domain in Resend and configure `RESEND_FROM_EMAIL`.
-5. Import this public repository into Vercel. Use the Other preset, build command `npm run build`, and output directory `dist`.
-6. Deploy only after the Supabase migration and environment variables are in place.
+5. Vercel project is already linked to GitHub and deployed. Build command is `npm run build`, output directory `dist`, Node.js `22.x`, and function region `bom1`.
+6. Add the remaining environment variables and redeploy before testing the server-side APIs.
 7. Test one non-sensitive AI intake, confirm the review gate, save a public report, open `/r/<uuid>`, fetch `/api/og/<uuid>`, insert a lead, and verify a Resend email arrives.
 8. Run Lighthouse on the actual deployed mobile URL and save three genuine screenshots plus a demo recording.
 
