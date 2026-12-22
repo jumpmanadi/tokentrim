@@ -155,6 +155,9 @@ function renderResults() {
           lines: reports.map((report, i) => ({
             modelId: lines[i]!.modelId,
             task: lines[i]!.task,
+            requests: lines[i]!.requests,
+            inputTokens: lines[i]!.inputTokens,
+            outputTokens: lines[i]!.outputTokens,
             monthlyCost: report.current,
             recommendation: report.recommended.map((part) => `${part.id} (${Math.round(part.share * 100)}%)`).join(" + "),
           })),
