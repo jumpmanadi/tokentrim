@@ -66,3 +66,13 @@ test("negative cached price is rejected", () => {
 test("invalid batch discount is rejected", () => {
   assert.throws(() => analyse(line, [{ ...models[0]!, batchDiscount: 2 }]), /Invalid model catalogue/);
 });
+
+test("an under-qualified current model is replaced even when the upgrade costs more", () => {
+  const currentMid: Model = { ...models[1]!, id: "current-mid", tiers: tiers(2), input: 0.1, output: 0.2 };
+  const frontierTarget: Model = { ...models[0]!, id: "frontier-target", tiers: tiers(3), input: 10, output: 30 };
+  const report = analyse({ ...line, modelId: "current-mid" }, [currentMid, frontierTarget]);
+  assert.equal(report.recommended.length, 1);
+  assert.equal(report.recommended[0]!.id, "frontier-target");
+  near(report.savings.routing, 0);
+  assert.ok(report.savings.downgrade < 0, "the required quality upgrade should be shown as a cost increase");
+});
