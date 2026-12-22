@@ -84,6 +84,7 @@ export function analyse(line: Line, models: Model[]) {
         !Number.isFinite(model.output) || model.output < 0 ||
         !model.tiers || TASKS.some((task) => ![1, 2, 3].includes(model.tiers[task])) ||
         (model.cacheRead !== undefined && (!Number.isFinite(model.cacheRead) || model.cacheRead < 0)) ||
+        (model.cacheWrite !== undefined && (!Number.isFinite(model.cacheWrite) || model.cacheWrite < 0)) ||
         (model.batchDiscount !== undefined &&
           (!Number.isFinite(model.batchDiscount) || model.batchDiscount < 0 || model.batchDiscount > 1))) {
       throw new Error(`Invalid model catalogue entry: ${model.id || "unnamed"}`);
