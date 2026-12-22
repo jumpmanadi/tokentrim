@@ -27,6 +27,8 @@ export interface Line {
 export const CACHE_HIT_RATE = 0.9;
 export const ROUTE_SHARE = 0.3;
 export const COMMIT_DISCOUNT = 0.2;
+export const MAX_INPUT_TOKENS = 100_000;
+export const MAX_OUTPUT_TOKENS = 16_000;
 const MIN_TIER: Record<Quality, Tier> = { frontier: 3, "good-enough": 2, cheapest: 1 };
 const TASKS: Task[] = ["chat", "classification", "summarisation", "code", "rag", "agentic"];
 
@@ -65,8 +67,8 @@ function cost(line: Line, parts: Part[], cache: boolean, batch: boolean): number
 
 function validateLine(line: Line): void {
   if (!Number.isFinite(line.requests) || line.requests <= 0 ||
-      !Number.isFinite(line.inputTokens) || line.inputTokens < 0 ||
-      !Number.isFinite(line.outputTokens) || line.outputTokens < 0 ||
+      !Number.isFinite(line.inputTokens) || line.inputTokens < 0 || line.inputTokens > MAX_INPUT_TOKENS ||
+      !Number.isFinite(line.outputTokens) || line.outputTokens < 0 || line.outputTokens > MAX_OUTPUT_TOKENS ||
       !Number.isFinite(line.prefixShare) || line.prefixShare < 0 || line.prefixShare > 1 ||
       !Number.isFinite(line.batchShare) || line.batchShare < 0 || line.batchShare > 1 ||
       !Object.hasOwn(MIN_TIER, line.quality) || !TASKS.includes(line.task)) {
