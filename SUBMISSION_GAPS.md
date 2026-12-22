@@ -16,7 +16,7 @@ This checklist separates code committed to the repository from features verified
 - [x] Dynamic 1200×630 PNG OG endpoint and OG/X metadata.
 - [x] High-savings contact opt-in and low-savings future-price-alert interest flag. Automated price-change emails are not yet implemented.
 - [x] Supabase project provisioned in Mumbai; both database migrations applied; four tables verified with RLS enabled; function grants verified; Supabase security scan reports no findings.
-- [ ] Add the remaining server-only variables in Vercel: SUPABASE_SERVICE_ROLE_KEY, OPENAI_API_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL. SUPABASE_URL, APP_BASE_URL and IP_HASH_SECRET are already configured.
+- [ ] Add the remaining server-only variables in Vercel: SUPABASE_SECRET_KEY, OPENAI_API_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL. SUPABASE_URL, APP_BASE_URL and IP_HASH_SECRET are already configured.
 - [ ] Run live end-to-end API tests after credentials are added.
 - [ ] Lighthouse mobile score verification: performance 85+, accessibility 90+, best practices 90+.
 - [x] Vercel project linked to jumpmanadi/tokentrim; production deployment READY at https://tokentrim-tox23veer-7356.vercel.app. Node 22.x and serverless functions in Mumbai (bom1).
