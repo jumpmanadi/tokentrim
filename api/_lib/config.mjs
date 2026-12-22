@@ -95,10 +95,18 @@ export function safeReportPayload(payload) {
     if (!MODEL_IDS.includes(line.modelId) || !Number.isFinite(Number(line.monthlyCost)) ||
         Number(line.monthlyCost) < 0 || typeof line.task !== "string" ||
         !TASKS.includes(line.task) || typeof line.recommendation !== "string" ||
-        line.recommendation.length > 300) throw new Error("Invalid workload line data");
+        line.recommendation.length > 300 ||
+        !Number.isFinite(Number(line.requests)) || Number(line.requests) < 1 ||
+        !Number.isFinite(Number(line.inputTokens)) || Number(line.inputTokens) < 0 ||
+        !Number.isFinite(Number(line.outputTokens)) || Number(line.outputTokens) < 0) {
+      throw new Error("Invalid workload line data");
+    }
     return {
       modelId: line.modelId,
       task: line.task,
+      requests: Number(line.requests),
+      inputTokens: Number(line.inputTokens),
+      outputTokens: Number(line.outputTokens),
       monthlyCost: Number(line.monthlyCost),
       recommendation: line.recommendation,
     };
