@@ -13,6 +13,8 @@ const results = document.querySelector<HTMLElement>("#results")!;
 const aiDescription = document.querySelector<HTMLTextAreaElement>("#ai-description")!;
 const aiButton = document.querySelector<HTMLButtonElement>("#ai-extract")!;
 const aiStatus = document.querySelector<HTMLElement>("#ai-status")!;
+const confirmAiButton = document.querySelector<HTMLButtonElement>("#confirm-ai")!;
+let needsReview = false;
 const usd = (n: number) => n.toLocaleString("en-US", {
   style: "currency", currency: "USD", maximumFractionDigits: n < 100 ? 2 : 0,
 });
@@ -73,9 +75,11 @@ aiButton.addEventListener("click", async () => {
     if (!parsed.ok) throw new Error(parsed.error);
     inferredFields = parsed.lines.map((line) => line.inferred);
     lines = parsed.lines.map(({ inferred: _inferred, ...line }) => line);
+    needsReview = true;
+    confirmAiButton.hidden = false;
     renderForm();
     update();
-    aiStatus.textContent = "Workloads extracted. Review every highlighted field and edit anything inaccurate before using the estimate.";
+    aiStatus.textContent = "Review every highlighted field above. No costs are calculated until you confirm.";
     document.querySelector("#form")?.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (error) {
     aiStatus.textContent = `${error instanceof Error ? error.message : "AI intake failed"} Manual entry is still available.`;
@@ -86,6 +90,10 @@ aiButton.addEventListener("click", async () => {
 });
 
 function renderResults() {
+  if (needsReview) {
+    results.innerHTML = "<h2>Review your extracted workloads</h2><p class=\"muted\">Check the highlighted inferred values in the workload form. Edit any fields that are inaccurate, then select <strong>Confirm reviewed fields and calculate</strong>. No cost calculation is performed before confirmation.</p>";
+    return;
+  }
   try {
     const reports = lines.map((line) => analyse(line, models));
     const total = (pick: (r: (typeof reports)[number]) => number) => reports.reduce((a, r) => a + pick(r), 0);
@@ -198,6 +206,12 @@ function renderResults() {
   }
 }
 
+confirmAiButton.addEventListener("click", () => {
+  needsReview = false;
+  confirmAiButton.hidden = true;
+  aiStatus.textContent = "Fields confirmed. Your cost analysis is ready.";
+  update();
+});
 function update() {
   try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch { /* local persistence is optional */ }
   renderResults();
