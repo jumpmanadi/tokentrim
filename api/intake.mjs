@@ -10,8 +10,8 @@ function validateWorkloads(data) {
     if (!line || typeof line !== "object") throw new Error("Invalid workload line");
     if (!MODEL_IDS.includes(line.modelId)) throw new Error("Unknown model identifier");
     if (!Number.isFinite(line.requests) || line.requests < 1 || line.requests > 1e10) throw new Error("Invalid monthly request count");
-    if (!Number.isFinite(line.inputTokens) || line.inputTokens < 1 || line.inputTokens > 2e6) throw new Error("Invalid input token count");
-    if (!Number.isFinite(line.outputTokens) || line.outputTokens < 0 || line.outputTokens > 2e5) throw new Error("Invalid output token count");
+    if (!Number.isFinite(line.inputTokens) || line.inputTokens < 1 || line.inputTokens > 100_000) throw new Error("Invalid input token count");
+    if (!Number.isFinite(line.outputTokens) || line.outputTokens < 0 || line.outputTokens > 16_000) throw new Error("Invalid output token count");
     if (!["chat", "classification", "summarisation", "code", "rag", "agentic"].includes(line.task)) throw new Error("Invalid task type");
     if (!["frontier", "good-enough", "cheapest"].includes(line.quality)) throw new Error("Invalid quality requirement");
     if (![line.prefixShare, line.batchShare].every((n) => Number.isFinite(n) && n >= 0 && n <= 1)) throw new Error("Invalid share value");
