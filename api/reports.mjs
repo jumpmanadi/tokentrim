@@ -1,4 +1,4 @@
-import { consumeRateLimit, json, method, readJson, safeReportPayload, supabase } from "./_lib/config.mjs";
+import { consumeRateLimit, env, json, method, readJson, safeReportPayload, supabase } from "./_lib/config.mjs";
 
 export default async function handler(req, res) {
   if (!method(req, res, ["POST"])) return;
@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     });
     const row = rows?.[0];
     if (!row?.id) throw new Error("Report could not be saved");
-    const baseUrl = process.env.APP_BASE_URL || `https://${req.headers.host}`;
+    const baseUrl = env("APP_BASE_URL");
     return json(res, 201, {
       id: row.id,
       url: `${baseUrl.replace(/\/$/, "")}/r/${row.id}`,
