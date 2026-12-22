@@ -2,32 +2,42 @@
 
 Run with Node.js 22.13+ using npm test.
 
-Current unit-test inventory: 20 tests (13 cost-engine tests and 7 intake-parser tests).
+The current CI suite contains 27 unit tests: 13 cost-engine, 7 intake parser, and 7 report/privacy tests.
 
-## Cost engine — src/engine.test.ts
+## Cost engine — src/engine.test.ts (13)
 
-1. Current cost uses input and output list prices.
-2. Cheapest quality recommends the least-cost eligible model.
-3. Frontier routing uses only the configured easy-request share.
-4. Savings from sequential levers reconcile without double-counting.
-5. Cache and batch discounts do not stack when configured not to.
-6. A replaced model without cache pricing receives no caching savings.
-7. Unknown current model IDs are rejected.
-8. Invalid workload values are rejected.
-9. Routing candidates must meet the minimum task tier.
-10. Invalid model input prices are rejected.
-11. Negative cached-token prices are rejected.
-12. Invalid batch discounts are rejected.
-13. An under-qualified current model is replaced by a quality-eligible model even when that upgrade costs more.
+1. List-price input/output arithmetic.
+2. Cheapest eligible model selection.
+3. Frontier routing split.
+4. Sequential lever reconciliation without double-counting.
+5. Cache and batch discounts do not stack when prohibited.
+6. No caching credit is applied to a replacement model without cache pricing.
+7. Unknown current model ID rejection.
+8. Invalid workload and share rejection.
+9. Routing candidate quality-tier validation.
+10. Invalid model input price rejection.
+11. Negative cache price rejection.
+12. Invalid batch discount rejection.
+13. Under-qualified current model is replaced even if that quality-preserving upgrade costs more.
 
-## Intake parser — src/intake.test.ts
+## Intake — src/intake.test.ts (7)
 
-1. Valid structured output is accepted and only recognised inferred fields are retained.
-2. Non-JSON output is rejected.
-3. Unknown model IDs and out-of-range shares are rejected.
-4. Provider failures fall back to manual mode.
-5. Provider timeouts fall back to manual mode.
-6. More than ten workload lines are rejected.
-7. Empty workload lists are rejected.
+1. Accept valid JSON and retain recognised inferred field names.
+2. Reject non-JSON output.
+3. Reject unknown model IDs and invalid shares.
+4. Fall back on provider failure.
+5. Fall back on timeout.
+6. Reject more than ten workloads.
+7. Reject empty workload arrays.
 
-These unit tests do not prove that a production LLM endpoint, database, email provider, rate limiter, or spend cap exists.
+## API payload, privacy and HTML — api/security.test.mjs (7)
+
+1. Public report payload allow-lists fields and excludes email/company details.
+2. Reject negative or unbounded report totals.
+3. Reject unknown model and task values.
+4. Validate email format and length.
+5. Escape user-controlled report text and emit OG/Twitter metadata.
+6. Escape all HTML special characters.
+7. Render an OG SVG fallback with formatted annual savings.
+
+The production OG endpoint now uses @vercel/og to produce PNG. Live endpoint/database/email integrations need a configured Supabase/OpenAI/Resend/Vercel environment and are not covered by these unit tests yet.
