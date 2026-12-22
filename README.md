@@ -13,7 +13,7 @@ TokenTrim is a multi-workload LLM cost estimator. Engineers enter model, request
 - UUID public report pages with Open Graph/Twitter metadata and a dynamically generated 1200×630 PNG.
 - Vercel Functions and static frontend deployment configuration.
 
-> **Honest status:** Code for the server-side flows is in the repository, but those flows are not live until you create and configure Supabase, OpenAI, Resend, and Vercel resources. The model catalogue and quality tiers are provisional estimates, not a benchmark-backed guarantee. Actual customer interviews, historic six-day build log, screenshots, and demo must come from real work.
+> **Honest status:** The TokenTrim Supabase project has been created in Mumbai, the database migrations have been applied, all four tables have RLS enabled, and the security scan currently reports no findings. The server-side flows still require OpenAI, Resend and Vercel credentials and a live deployment before they can be end-to-end tested. The model catalogue and quality tiers are provisional estimates, not a benchmark-backed guarantee. Actual customer interviews, historic six-day build log, screenshots, and demo must come from real work.
 
 ## Stack
 
