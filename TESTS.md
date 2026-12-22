@@ -2,7 +2,7 @@
 
 Run with Node.js 22.13+ using `npm test`.
 
-The current CI suite contains **33 unit tests**: 17 cost-engine, 9 intake parser, and 7 report/privacy tests.
+The current CI suite contains **33 unit tests**: 18 cost-engine, 9 intake parser, and 7 report/privacy tests.
 
 ## Cost engine — `src/engine.test.ts` (17)
 
@@ -19,6 +19,8 @@ The current CI suite contains **33 unit tests**: 17 cost-engine, 9 intake parser
 11. Negative cache-read price rejection.
 12. Invalid batch discount rejection.
 13. Under-qualified current model is replaced even if that quality-preserving upgrade costs more.
+
+18. Verify current Mistral Small 4 API identifier and cached-input price.
 14. Accept maximum supported input/output token values.
 15. Reject input/output values above calculator limits.
 16. Reject negative cache-write prices.
