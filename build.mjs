@@ -8,3 +8,4 @@ for (const name of ["app", "engine", "models", "intake"]) {
   writeFileSync(`dist/${name}.js`, js);
 }
 copyFileSync("web/index.html", "dist/index.html");
+copyFileSync("web/robots.txt", "dist/robots.txt");
