@@ -97,8 +97,8 @@ export function safeReportPayload(payload) {
         !TASKS.includes(line.task) || typeof line.recommendation !== "string" ||
         line.recommendation.length > 300 ||
         !Number.isFinite(Number(line.requests)) || Number(line.requests) < 1 ||
-        !Number.isFinite(Number(line.inputTokens)) || Number(line.inputTokens) < 0 ||
-        !Number.isFinite(Number(line.outputTokens)) || Number(line.outputTokens) < 0) {
+        !Number.isFinite(Number(line.inputTokens)) || Number(line.inputTokens) < 0 || Number(line.inputTokens) > 100_000 ||
+        !Number.isFinite(Number(line.outputTokens)) || Number(line.outputTokens) < 0 || Number(line.outputTokens) > 16_000) {
       throw new Error("Invalid workload line data");
     }
     return {
