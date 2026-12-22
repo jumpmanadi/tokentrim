@@ -1,59 +1,92 @@
 # TokenTrim — LLM Cost Optimizer
 
-TokenTrim is a browser-based prototype that estimates monthly LLM API spend across multiple workload lines. It compares token costs and models sequential optimisation opportunities such as model downgrade, routing, prompt caching, batch processing, and an illustrative committed-capacity discount.
+TokenTrim is a multi-workload LLM cost estimator. Engineers enter model, request and token volumes, task type, quality requirements, repeated-prefix share, and batch-eligible traffic. The deterministic engine estimates spend and sequential savings from model selection, routing, caching, batch processing, and the assignment's illustrative 20% committed-capacity discount.
 
-> **Prototype status:** This repository is an engineering starting point, not a complete submission. The current app is static and does not yet include live LLM-powered intake, backend lead storage, transactional email, shareable public reports, or dynamically generated Open Graph images. The model catalogue and benchmark tiers must be audited against provider documentation before presenting estimates as current production pricing.
+## Current implementation
 
-## Quick start
+- Responsive workload calculator with browser persistence and add/remove workload lines.
+- Plain-English intake through a server-side OpenAI Responses API call using strict JSON Schema output. Extracted fields are marked as inferred and must be reviewed and confirmed before cost calculation.
+- Deterministic TypeScript cost engine; LLM output never calculates cost.
+- Unit tests for cost arithmetic, lever reconciliation, model quality constraints, intake validation, report privacy, and HTML rendering.
+- Supabase-backed public reports and private leads, endpoint-scoped per-IP rate limits, and a server-side daily AI budget reservation capped at $5.
+- Resend email delivery when configured.
+- UUID public report pages with Open Graph/Twitter metadata and a dynamically generated 1200×630 PNG.
+- Vercel Functions and static frontend deployment configuration.
 
-Requirements: Node.js 22.13+.
+> **Honest status:** Code for the server-side flows is in the repository, but those flows are not live until you create and configure Supabase, OpenAI, Resend, and Vercel resources. The model catalogue and quality tiers are provisional estimates, not a benchmark-backed guarantee. Actual customer interviews, historic six-day build log, screenshots, and demo must come from real work.
 
-```bash
-npm install
-npm test
-npm run build
-npm start
-```
+## Stack
 
-Open http://localhost:3000.
+- TypeScript, semantic HTML and CSS.
+- Node.js 22.13+ build and test runtime.
+- Vercel Functions for API routes.
+- Supabase Postgres with row-level security and server-side service-role access.
+- OpenAI Responses API for structured intake.
+- Resend for transactional email.
 
-## Current functionality
+## Local setup
 
-- Multiple workload lines with browser-local persistence.
-- Manual model, request-volume, token, task, quality, cache-prefix, and batch-share inputs.
-- Deterministic cost calculations and ordered savings levers.
-- A model comparison shortlist.
-- Plain-English intake parsing/validation primitives with a manual fallback path.
+1. Install Node.js 22.13 or later.
+2. Run npm install.
+3. Create .env.local from .env.example and fill in the credentials from your own projects. Keep it out of Git.
+4. Run the SQL migration at supabase/migrations/202612220001_init.sql in the Supabase SQL Editor.
+5. Start the Vercel local function emulator with npm run dev.
+6. Open the local URL printed by Vercel CLI.
 
-## Cost assumptions
-
-The engine currently uses documented constants for cache-hit rate, routing share, and committed-capacity discount. These are illustrative assumptions and must be disclosed in the interface. Do not interpret the 20% committed-capacity reduction as an actual Meterline offer.
-
-## Decisions
-
-1. **Deterministic arithmetic:** cost calculations and model selection are ordinary code, not LLM output.
-2. **Manual fallback:** invalid or unavailable AI extraction must never prevent manual calculation.
-3. **Local persistence:** local browser storage keeps this prototype login-free; cross-device saved reports require a backend.
-4. **Visible assumptions:** cache hit rate, routing share, and capacity discount are explicit constants.
-5. **Static-first prototype:** keeps initial deployment simple; server features are required for the complete brief.
+The npm start script is a static-only preview server; it does not emulate the API functions. Use npm run dev to test the integrated app and endpoints.
 
 ## Environment variables
 
-None are needed for the current static prototype. Never place API keys in frontend code. Any future LLM integration must run on a server/serverless endpoint with input limits, per-IP rate limits, and a hard daily spend cap.
+See .env.example:
 
-## Assignment completion checklist
+| Variable | Purpose |
+|---|---|
+| SUPABASE_URL | Supabase project URL |
+| SUPABASE_SERVICE_ROLE_KEY | Server-only service role key; never expose to browser |
+| OPENAI_API_KEY | Server-only key for plain-English intake |
+| RESEND_API_KEY | Server-only key for transactional email |
+| RESEND_FROM_EMAIL | Sender address on a verified Resend domain |
+| APP_BASE_URL | Canonical deployed origin, for example https://your-app.vercel.app |
+| IP_HASH_SECRET | Random secret (32+ characters) for irreversible IP hashing |
 
-See [SUBMISSION_GAPS.md](SUBMISSION_GAPS.md) for features and evidence that remain before this can be called a complete submission.
+The AI intake model is pinned in api/_lib/intake.mjs to gpt-6-luna; the API caps input at 2,000 characters, output at 1,600 tokens, rate limits intake per IP to 12/hour, and reserves $0.01 per request against a strict $5/day UTC database budget. Failed calls remain reserved to fail closed.
 
-## Documentation
+## Database
 
-- [Architecture](ARCHITECTURE.md)
-- [Tests](TESTS.md)
-- [Pricing sources](PRICING_SOURCES.md)
-- [Model tiers](MODEL_TIERS.md)
-- [Prompts](PROMPTS.md)
-- [Submission gaps](SUBMISSION_GAPS.md)
+Run the SQL migration once in Supabase. It creates:
+- reports — public-safe report payload only.
+- leads — private email, company, role, spend band and explicit follow-up preferences.
+- rate_limit_buckets — hashed per-IP endpoint limits.
+- llm_daily_budget — atomic daily cost reservations.
+- Security-definer RPCs for atomic rate-limit checks and budget reservations.
 
-## Screenshots and demo
+RLS is enabled; no anon/authenticated access policies are created. The service-role key must remain server-side. Do not change these policies to public access.
 
-Add at least three genuine application screenshots and a recorded demo URL before submission. Do not add fabricated evidence.
+## Vercel deployment
+
+1. Push this repository to GitHub and import jumpmanadi/tokentrim into Vercel.
+2. Select the Other framework preset; keep build command npm run build and output directory dist.
+3. Add every variable from .env.example to Vercel Project → Settings → Environment Variables for Production and Preview as appropriate.
+4. Verify the sender domain in Resend and use that exact sender in RESEND_FROM_EMAIL.
+5. Run the Supabase migration before testing the API.
+6. Deploy, then test the home page, AI intake, report save, a UUID report URL, the API OG image, and an email receipt with test data.
+7. Capture three genuine screenshots and record a real walkthrough after the live environment works.
+
+## Commands
+
+- npm install
+- npm test
+- npm run lint
+- npm run typecheck
+- npm run build
+- npm run dev
+
+## Cost and quality assumptions
+
+All prices are intended to be USD per one million tokens. Exact model rates, context tiers, cache TTL and write costs, batch availability, reasoning-token treatment and regional surcharges change over time. The catalogue is documented in PRICING_SOURCES.md; task-specific quality evidence is incomplete and documented in MODEL_TIERS.md. Test recommendations against your own prompts before changing production routing.
+
+The 20% committed-capacity discount and 30% easy-traffic routing share are assignment assumptions, not a quote or offer from the fictional Meterline company. Cache-hit and savings figures are estimates.
+
+## Required assignment evidence still to supply
+
+See SUBMISSION_GAPS.md. Three real customer conversations and quotes, six truthful dated build-log entries matching Git history, a student-authored retrospective, real screenshots, a demo recording, and a live deployment cannot be fabricated by code changes. Keep these genuine.
