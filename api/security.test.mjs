@@ -16,6 +16,8 @@ const validPayload = {
     inputTokens: 500,
     outputTokens: 100,
     monthlyCost: 5000,
+    optimisedMonthlyCost: 3500,
+    monthlySavings: 1500,
     recommendation: "A lower-cost eligible model.",
   }],
 };
