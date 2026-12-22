@@ -93,7 +93,9 @@ export function safeReportPayload(payload) {
   const lines = payload.lines.map((line) => {
     if (!line || typeof line !== "object") throw new Error("Invalid workload line");
     if (!MODEL_IDS.includes(line.modelId) || !Number.isFinite(Number(line.monthlyCost)) ||
-        Number(line.monthlyCost) < 0 || typeof line.task !== "string" ||
+        Number(line.monthlyCost) < 0 ||
+        !Number.isFinite(Number(line.optimisedMonthlyCost)) || Number(line.optimisedMonthlyCost) < 0 ||
+        !Number.isFinite(Number(line.monthlySavings)) || typeof line.task !== "string" ||
         !TASKS.includes(line.task) || typeof line.recommendation !== "string" ||
         line.recommendation.length > 300 ||
         !Number.isFinite(Number(line.requests)) || Number(line.requests) < 1 ||
@@ -108,6 +110,8 @@ export function safeReportPayload(payload) {
       inputTokens: Number(line.inputTokens),
       outputTokens: Number(line.outputTokens),
       monthlyCost: Number(line.monthlyCost),
+      optimisedMonthlyCost: Number(line.optimisedMonthlyCost),
+      monthlySavings: Number(line.monthlySavings),
       recommendation: line.recommendation,
     };
   });
