@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { analyse, type Line, type Model, type Tier } from "./engine.ts";
+import { models as catalogue } from "./models.ts";
 
 const tiers = (tier: Tier) => ({
   chat: tier, classification: tier, summarisation: tier, code: tier, rag: tier, agentic: tier,
@@ -84,4 +85,22 @@ test("maximum supported input and output token limits are accepted", () => {
 test("input and output token values above calculator limits are rejected", () => {
   assert.throws(() => analyse({ ...line, inputTokens: 100_001 }, models), /Invalid workload/);
   assert.throws(() => analyse({ ...line, outputTokens: 16_001 }, models), /Invalid workload/);
+});
+
+test("negative cache-write prices are rejected", () => {
+  assert.throws(() => analyse(line, [{ ...models[0]!, cacheWrite: -0.1 }]), /Invalid model catalogue/);
+});
+
+test("provider batch availability and cache stacking are explicitly configured", () => {
+  const google = catalogue.find((model) => model.id === "gemini-3.8-flash")!;
+  const deepseek = catalogue.find((model) => model.id === "deepseek-v4-pro")!;
+  const qwen = catalogue.find((model) => model.id === "qwen/qwen3.8-27b")!;
+  const groqOss = catalogue.find((model) => model.id === "openai/gpt-oss-120b")!;
+  const mistral = catalogue.find((model) => model.id === "mistral-5-flash")!;
+  assert.equal(google.batchDiscount, 0.5);
+  assert.equal(deepseek.batchDiscount, 0);
+  assert.equal(qwen.batchDiscount, 0);
+  assert.equal(groqOss.batchDiscount, 0.5);
+  assert.equal(groqOss.batchStacksWithCache, false);
+  assert.equal(mistral.batchStacksWithCache, false);
 });
