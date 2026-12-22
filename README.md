@@ -29,7 +29,7 @@ TokenTrim is a multi-workload LLM cost estimator. Engineers enter model, request
 1. Install Node.js 22.13 or later.
 2. Run npm install.
 3. Create .env.local from .env.example and fill in the credentials from your own projects. Keep it out of Git.
-4. Run the SQL migration at supabase/migrations/202612220001_init.sql in the Supabase SQL Editor.
+4. Run the two SQL migrations in timestamp order from supabase/migrations/: 20261222233422_tokentrim_init.sql, then 20261222233506_revoke_public_rls_trigger_execute.sql. The current TokenTrim project already has both applied.
 5. Start the Vercel local function emulator with npm run dev.
 6. Open the local URL printed by Vercel CLI.
 
