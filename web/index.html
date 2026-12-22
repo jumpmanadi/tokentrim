@@ -24,7 +24,7 @@ label{display:block;color:#aebbd0;font-size:.85rem}textarea{font:inherit;width:1
 <p class="muted">Use plain English. TokenTrim will extract workload fields for you to review before calculating costs. AI intake is optional; the manual form always works.</p>
 <label for="ai-description">Workload description</label>
 <textarea id="ai-description" maxlength="2000" placeholder="We run a support bot on GPT-6.2 Sol, about 40k chats a month, with a long repeated system prompt. We also summarise 200k support tickets nightly."></textarea>
-<div class="actions"><button id="ai-extract" type="button">Extract workload with AI</button><span id="ai-status" class="muted" role="status" aria-live="polite"></span></div>
+<div class="actions"><button id="ai-extract" type="button">Extract workload with AI</button><button id="confirm-ai" class="secondary" type="button" hidden>Confirm reviewed fields and calculate</button><span id="ai-status" class="muted" role="status" aria-live="polite"></span></div>
 </section>
 <section class="panel"><h2>Your workloads</h2><p class="muted">Estimates are calculated locally. Review each assumption before using the result to make a production change.</p><form id="form"></form><div class="actions"><button id="add" type="button">Add workload</button></div></section>
 <section id="results" class="panel" aria-live="polite" aria-atomic="true"></section>
