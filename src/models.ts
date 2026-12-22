@@ -66,9 +66,9 @@ export const models: Model[] = rows.map(([id, input, output, cacheRead, cacheWri
   // DeepSeek's current API pricing page has no batch pricing.
   batchDiscount:
     id.startsWith("deepseek") || id === "qwen/qwen3.8-27b" ? 0 : 0.5,
-  // Official docs confirm Groq does not stack; keep Mistral conservative until
-  // its cache/batch interaction is explicitly documented. OpenAI, Anthropic,
-  // and Gemini pricing tables show batch rates for cached tokens too.
-  batchStacksWithCache:
-    !id.startsWith("openai/gpt-oss") && !id.startsWith("mistral-"),
+  // Only enable stacking where provider docs explicitly demonstrate it:
+  // Anthropic supports cache with Message Batches; Gemini Batch tables list
+  // cached-token rates at half of Standard. Other providers use the cheaper
+  // of caching or batch until stacking is explicitly verified.
+  batchStacksWithCache: id.startsWith("claude-") || id.startsWith("gemini-"),
 }));
