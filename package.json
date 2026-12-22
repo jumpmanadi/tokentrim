@@ -1,0 +1,11 @@
+{
+  "name": "tokentrim",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "test": "node --experimental-strip-types --test src/engine.test.ts src/intake.test.ts",
+    "build": "node build.mjs",
+    "start": "npm run build && python3 -m http.server -d dist 3000"
+  }
+}
