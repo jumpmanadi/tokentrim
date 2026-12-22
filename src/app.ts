@@ -136,7 +136,7 @@ function renderResults() {
         <label>Monthly LLM spend<select id="lead-spend"><option value="prefer-not-to-say">Prefer not to say</option><option value="under-100">Under $100</option><option value="100-1000">$100–$1,000</option><option value="1000-5000">$1,000–$5,000</option><option value="5000-20000">$5,000–$20,000</option><option value="20000-plus">$20,000+</option></select></label>
       </div>
       ${saved > 1000 ? '<label><input id="lead-contact" type="checkbox" style="width:auto"> I would like Meterline to contact me about a committed-capacity review.</label>' : ""}
-      ${ownSavings < 50 ? '<label><input id="lead-alert" type="checkbox" style="width:auto"> Notify me when pricing changes for this model stack.</label>' : ""}
+      ${ownSavings < 50 ? '<label><input id="lead-alert" type="checkbox" style="width:auto"> Add me to the interest list for future price-change alerts for this model stack (alerts are not live yet).</label>' : ""}
       <div class="actions"><button id="save-report" type="submit">Save report and email me the link</button><span id="lead-status" class="muted" role="status" aria-live="polite"></span></div>
       <p id="share-link"></p></form></section>`;
     const saveForm = document.querySelector<HTMLFormElement>("#save-report-form");
