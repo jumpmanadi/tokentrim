@@ -2,9 +2,27 @@
 
 ## Implemented flow
 
-Visitor → manual workload form or plain-English description → POST /api/intake → per-IP limit and daily budget reservation → OpenAI structured output → schema and semantic validation → inferred fields shown for human review → explicit user confirmation → deterministic cost engine → results and lever breakdown → POST /api/reports → Supabase public-safe report.
-
-After results, the visitor can submit an email to POST /api/lead. The API stores the email, company, role, spend band and follow-up preferences in a separate private Supabase table, then sends the public report link through Resend when configured. The public UUID report route serves HTML with OG and X/Twitter metadata; a separate API route renders a 1200×630 PNG.
+```mermaid
+flowchart TD
+  Visitor[Visitor] --> Form[Manual workload form]
+  Visitor --> Intake[Plain-English workload description]
+  Intake --> APIIntake[POST /api/intake]
+  APIIntake --> Limits[Per-IP rate limit + $5/day budget reservation]
+  Limits --> LLM[OpenAI structured-output request]
+  LLM --> Validate[Server schema and range validation]
+  Form --> Review[Review/edit all workload fields]
+  Validate --> Review
+  Review --> Confirm[Explicit user confirmation]
+  Confirm --> Engine[Deterministic TypeScript cost engine]
+  Engine --> Results[Cost, model options, savings levers]
+  Results --> Save[POST /api/reports]
+  Save --> Reports[(Supabase reports table)]
+  Results --> Lead[POST /api/lead]
+  Lead --> Leads[(Private Supabase leads table)]
+  Lead --> Email[Resend transactional email]
+  Reports --> Public[UUID public report HTML]
+  Public --> OG[Dynamic 1200x630 PNG + OG/X metadata]
+```
 
 The diagram describes committed code paths. External services still require credentials and a one-time database migration before live integration tests can be performed.
 
