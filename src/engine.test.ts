@@ -104,3 +104,10 @@ test("provider batch availability and cache stacking are explicitly configured",
   assert.equal(groqOss.batchStacksWithCache, false);
   assert.equal(mistral.batchStacksWithCache, false);
 });
+
+test("Mistral Small 4 uses its current API ID and cached-input rate", () => {
+  const small = catalogue.find((model) => model.id === "mistral-small-2603");
+  assert.ok(small);
+  assert.equal(small.cacheRead, 0.015);
+  assert.equal(catalogue.some((model) => model.id === "mistral-small-4-0-26-03"), false);
+});
