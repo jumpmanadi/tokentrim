@@ -76,3 +76,12 @@ test("an under-qualified current model is replaced even when the upgrade costs m
   near(report.savings.routing, 0);
   assert.ok(report.savings.downgrade < 0, "the required quality upgrade should be shown as a cost increase");
 });
+
+test("maximum supported input and output token limits are accepted", () => {
+  const report = analyse({ ...line, inputTokens: 100_000, outputTokens: 16_000 }, models);
+  assert.ok(Number.isFinite(report.current));
+});
+test("input and output token values above calculator limits are rejected", () => {
+  assert.throws(() => analyse({ ...line, inputTokens: 100_001 }, models), /Invalid workload/);
+  assert.throws(() => analyse({ ...line, outputTokens: 16_001 }, models), /Invalid workload/);
+});
