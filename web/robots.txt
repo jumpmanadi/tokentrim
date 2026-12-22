@@ -5,5 +5,3 @@ Allow: /api/og/
 Disallow: /api/intake
 Disallow: /api/reports
 Disallow: /api/lead
-
-Sitemap: https://YOUR_DEPLOYED_DOMAIN/sitemap.xml
