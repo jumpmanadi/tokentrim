@@ -3,7 +3,7 @@ import { consumeRateLimit, env, json, method, readJson, safeReportPayload, supab
 export default async function handler(req, res) {
   if (!method(req, res, ["POST"])) return;
   try {
-    if (!(await consumeRateLimit(req, 30, 3600))) return json(res, 429, { error: "Too many report saves. Try again later." });
+    if (!(await consumeRateLimit(req, 30, 3600, "reports"))) return json(res, 429, { error: "Too many report saves. Try again later." });
     const body = req.body && typeof req.body === "object" ? req.body : await readJson(req, 12_000);
     const public_payload = safeReportPayload(body.payload);
     const rows = await supabase("reports?select=id,created_at", {
