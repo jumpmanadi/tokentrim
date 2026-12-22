@@ -145,7 +145,7 @@ function renderResults() {
       ${levers.map(([key, amount]) => `<p><label>${key}: <strong>${usd(amount)}</strong></label><div class="bar" role="img" aria-label="${key} savings ${usd(amount)}"><span style="width:${Math.max(0, Math.min(100, amount / Math.max(saved, 0.01) * 100))}%"></span></div></p>`).join("")}
       ${reports.map((report, i) => {
         const line = lines[i]!;
-        const plan = report.recommended.map((part) => `${escapeHtml(part.id)} (${Math.round(part.share * 100)}%)`).join(" + ");
+        const plan = report.recommended.map((part) => `${modelLabel(part.id)} (${Math.round(part.share * 100)}%)`).join(" + ");
         const reason = report.savings.routing > 0
           ? `Routing assumes ${Math.round(ROUTE_SHARE * 100)}% of requests are suitable for a lower-cost model.`
           : report.savings.downgrade < 0 ? "The chosen model tier is above your current model's supported quality tier; this recommendation protects the requested quality."
@@ -190,6 +190,8 @@ function renderResults() {
             inputTokens: lines[i]!.inputTokens,
             outputTokens: lines[i]!.outputTokens,
             monthlyCost: report.current,
+            optimisedMonthlyCost: report.optimised,
+            monthlySavings: report.current - report.optimised,
             recommendation: report.recommended.map((part) => `${part.id} (${Math.round(part.share * 100)}%)`).join(" + "),
           })),
         };
