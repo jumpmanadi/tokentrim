@@ -2,7 +2,7 @@ import type { Model, Task, Tier } from "./engine.ts";
 
 // Prices are USD per 1M tokens. Quality tiers are per-task provisional judgments.
 // Verify every provider price/cache/batch rule before each release.
-export const PRICES_CHECKED = "2026-12-22";
+export const PRICES_CHECKED = "2026-12-22 (Gemini 3.8 Flash rate auto-updates 2027-01-01)";
 const tasks: Task[] = ["chat", "classification", "summarisation", "code", "rag", "agentic"];
 type TierVector = [Tier, Tier, Tier, Tier, Tier, Tier];
 type Row = [string, number, number, number?, number?];
@@ -60,7 +60,14 @@ const toTaskTiers = (id: string): Record<Task, Tier> => {
   return Object.fromEntries(tasks.map((task, index) => [task, values[index]])) as Record<Task, Tier>;
 };
 
-export const models: Model[] = rows.map(([id, input, output, cacheRead, cacheWrite]) => ({
+const postJan2027 = Date.now() >= Date.UTC(2027, 0, 1);
+export const models: Model[] = rows.map(([id, baseInput, baseOutput, baseCacheRead, cacheWrite]) => {
+  // Google has published a scheduled Gemini 3.8 Flash price change on 2027-01-01.
+  const futureGeminiPrice = id === "gemini-3.8-flash" && postJan2027;
+  const input = futureGeminiPrice ? 1.5 : baseInput;
+  const output = futureGeminiPrice ? 7.5 : baseOutput;
+  const cacheRead = futureGeminiPrice ? 0.15 : baseCacheRead;
+  return {
   id, tiers: toTaskTiers(id), input, output, cacheRead, cacheWrite,
   // Groq's documented Batch models include GPT-OSS 20B/120B, but not Qwen 3.8 27B.
   // DeepSeek's current API pricing page has no batch pricing.
@@ -71,4 +78,5 @@ export const models: Model[] = rows.map(([id, input, output, cacheRead, cacheWri
   // cached-token rates at half of Standard. Other providers use the cheaper
   // of caching or batch until stacking is explicitly verified.
   batchStacksWithCache: id.startsWith("claude-") || id.startsWith("gemini-"),
-}));
+  };
+});
