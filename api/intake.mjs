@@ -30,7 +30,7 @@ export default async function handler(req, res) {
     if (typeof description !== "string" || !description.trim() || description.length > 2000) {
       return json(res, 400, { error: "Describe your workload in 1–2,000 characters." });
     }
-    if (!(await consumeRateLimit(req, 12, 3600))) return json(res, 429, { error: "Too many AI intake attempts. Use the manual form or try again later." });
+    if (!(await consumeRateLimit(req, 12, 3600, "intake"))) return json(res, 429, { error: "Too many AI intake attempts. Use the manual form or try again later." });
 
     // Reserve a conservative fixed worst-case allowance before calling the provider.
     // Failed/refused calls remain reserved: this intentionally fails closed.
