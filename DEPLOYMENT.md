@@ -7,7 +7,7 @@ This guide assumes the GitHub repository is public and the main branch contains 
 1. Create a new project in Supabase.
 2. Open the project's SQL Editor.
 3. For a fresh project, run the SQL migrations in timestamp order: `20261222233422_tokentrim_init.sql`, then `20261222233506_revoke_public_rls_trigger_execute.sql`. The existing TokenTrim project already has both applied.
-4. In Project Settings → API, copy the project URL and the service-role key. Store them only in Vercel environment variables and a local `.env.local` file for development.
+4. In Project Settings → API, copy the project URL and the Secret API key (starts with sb_secret_). Store them only in Vercel environment variables and a local `.env.local` file for development.
 5. Keep RLS enabled. Do not create public policies for the reports or leads tables.
 
 The migration creates the public-safe report table, private lead table, hashed-IP rate-limit buckets, daily AI budget ledger, and atomic RPCs used by the API.
@@ -36,7 +36,7 @@ Open Vercel Project → Settings → Environment Variables and add the four rema
 | Variable | Value |
 |---|---|
 | `SUPABASE_URL` | Already configured: `https://bdksncllxkxokipzxgcp.supabase.co` |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service-role secret |
+| `SUPABASE_SECRET_KEY` | Supabase Secret API key (starts with sb_secret_) |
 | `OPENAI_API_KEY` | Server-side OpenAI API key |
 | `RESEND_API_KEY` | Resend API key |
 | `RESEND_FROM_EMAIL` | For example `TokenTrim <reports@your-verified-domain.com>` |
