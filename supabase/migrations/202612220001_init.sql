@@ -15,6 +15,8 @@ create table if not exists public.leads (
   company_name text,
   role text,
   monthly_spend_band text,
+  wants_contact boolean not null default false,
+  wants_price_alert boolean not null default false,
   created_at timestamptz not null default now(),
   constraint lead_email_length check (char_length(email) between 3 and 254)
 );
