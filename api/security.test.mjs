@@ -12,6 +12,9 @@ const validPayload = {
   lines: [{
     modelId: MODEL_IDS[0],
     task: "chat",
+    requests: 10000,
+    inputTokens: 500,
+    outputTokens: 100,
     monthlyCost: 5000,
     recommendation: "A lower-cost eligible model.",
   }],
