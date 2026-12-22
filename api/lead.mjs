@@ -6,7 +6,7 @@ const clean = (value, max) => typeof value === "string" ? value.trim().slice(0, 
 export default async function handler(req, res) {
   if (!method(req, res, ["POST"])) return;
   try {
-    if (!(await consumeRateLimit(req, 5, 3600))) return json(res, 429, { error: "Too many lead submissions. Try again later." });
+    if (!(await consumeRateLimit(req, 5, 3600, "lead"))) return json(res, 429, { error: "Too many lead submissions. Try again later." });
     const body = req.body && typeof req.body === "object" ? req.body : await readJson(req, 4000);
     const email = String(body.email || "").trim().toLowerCase();
     const reportId = String(body.reportId || "");
