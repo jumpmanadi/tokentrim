@@ -1,4 +1,4 @@
-import { consumeRateLimit, env, json, method, MODEL_IDS, readJson, supabase } from "./_lib/config.mjs";
+import { consumeRateLimit, json, method, MODEL_IDS, readJson, supabase } from "./_lib/config.mjs";
 import { extractWorkloads } from "./_lib/intake.mjs";
 
 function validateWorkloads(data) {
