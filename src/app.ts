@@ -120,13 +120,12 @@ function renderResults() {
     const annualSavings = saved * 12;
     const levers = (["downgrade", "routing", "caching", "batch", "commitment"] as const)
       .map((key) => [key, total((r) => r.savings[key])] as const);
-    const ownSavings = total((r) => r.savings.downgrade + r.savings.routing + r.savings.caching + r.savings.batch);
-    const verdict = ownSavings < 50
-      ? "<p><strong>This workload appears relatively efficient.</strong> Estimated savings before committed capacity are below $50/month. You can sign up to hear when prices for your stack change.</p>"
-      : saved > 1000
-        ? "<p><strong>High-volume opportunity:</strong> your estimated savings exceed $1,000/month. Save your report and request a Meterline committed-capacity review.</p>"
-        : rawSavings < 0
-          ? "<p><strong>Quality-preserving recommendation may cost more.</strong> The selected current model does not meet your chosen quality tier, so the engine includes the cost of moving to an eligible model.</p>"
+    const verdict = saved > 1000
+      ? "<p><strong>High-volume opportunity:</strong> your estimated savings exceed $1,000/month. Save your report and request a Meterline committed-capacity review.</p>"
+      : rawSavings < 0
+        ? "<p><strong>Quality-preserving recommendation may cost more.</strong> The selected current model does not meet your chosen quality tier, so the engine includes the cost of moving to an eligible model.</p>"
+        : saved < 50
+          ? "<p><strong>This workload appears relatively efficient.</strong> Estimated savings are below $50/month. You can join the interest list for future price-change alerts for this model stack.</p>"
           : "";
     results.innerHTML = `<h2>Your cost estimate</h2>
       <div class="summary">
@@ -160,7 +159,7 @@ function renderResults() {
         <label>Monthly LLM spend<select id="lead-spend"><option value="prefer-not-to-say">Prefer not to say</option><option value="under-100">Under $100</option><option value="100-1000">$100–$1,000</option><option value="1000-5000">$1,000–$5,000</option><option value="5000-20000">$5,000–$20,000</option><option value="20000-plus">$20,000+</option></select></label>
       </div>
       ${saved > 1000 ? '<label><input id="lead-contact" type="checkbox" style="width:auto"> I would like Meterline to contact me about a committed-capacity review.</label>' : ""}
-      ${ownSavings < 50 ? '<label><input id="lead-alert" type="checkbox" style="width:auto"> Add me to the future price-change alert interest list for this model stack (automated alerts are not live yet).</label>' : ""}
+      ${saved < 50 && rawSavings >= 0 ? '<label><input id="lead-alert" type="checkbox" style="width:auto"> Add me to the future price-change alert interest list for this model stack (automated alerts are not live yet).</label>' : ""}
       <div class="actions"><button id="save-report" type="submit">Save report and email me the link</button><span id="lead-status" class="muted" role="status" aria-live="polite"></span></div>
       <p id="share-link"></p></form></section>`;
     const saveForm = document.querySelector<HTMLFormElement>("#save-report-form");
