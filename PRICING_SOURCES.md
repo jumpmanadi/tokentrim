@@ -62,7 +62,7 @@ Gemini 3.8 Flash and 3.5 Flash-Lite also list cache-storage prices of $0.50 and 
 |---|---:|---:|---:|
 | `mistral-large-4-0` | $0.70 | $2.10 | $0.07 |
 | `mistral-5-flash` | $0.21 | $0.60 | $0.025 |
-| `mistral-small-4-0-26-03` | $0.15 | $0.60 | Not listed |
+| `mistral-small-2603` | $0.15 | $0.60 | $0.015 |
 | `mistral-5-nano` | $0.105 | $0.30 | $0.0125 |
 
 Mistral's Batch Processing page states a 50% discount for asynchronous inference. Its pricing page lists cache-hit rates for the supported models above. Since the public documentation does not clearly specify whether batch and cache reductions stack, the calculator conservatively applies the cheaper of the two for Mistral rather than adding both discounts.
