@@ -1,10 +1,10 @@
 # Tests
 
-Run with Node.js 22.13+ using npm test.
+Run with Node.js 22.13+ using `npm test`.
 
-The current CI suite contains 27 unit tests: 13 cost-engine, 7 intake parser, and 7 report/privacy tests.
+The current CI suite contains **33 unit tests**: 17 cost-engine, 9 intake parser, and 7 report/privacy tests.
 
-## Cost engine — src/engine.test.ts (13)
+## Cost engine — `src/engine.test.ts` (17)
 
 1. List-price input/output arithmetic.
 2. Cheapest eligible model selection.
@@ -16,11 +16,15 @@ The current CI suite contains 27 unit tests: 13 cost-engine, 7 intake parser, an
 8. Invalid workload and share rejection.
 9. Routing candidate quality-tier validation.
 10. Invalid model input price rejection.
-11. Negative cache price rejection.
+11. Negative cache-read price rejection.
 12. Invalid batch discount rejection.
 13. Under-qualified current model is replaced even if that quality-preserving upgrade costs more.
+14. Accept maximum supported input/output token values.
+15. Reject input/output values above calculator limits.
+16. Reject negative cache-write prices.
+17. Verify provider-specific batch availability and cache-stacking configuration.
 
-## Intake — src/intake.test.ts (7)
+## Intake — `src/intake.test.ts` (9)
 
 1. Accept valid JSON and retain recognised inferred field names.
 2. Reject non-JSON output.
@@ -29,8 +33,10 @@ The current CI suite contains 27 unit tests: 13 cost-engine, 7 intake parser, an
 5. Fall back on timeout.
 6. Reject more than ten workloads.
 7. Reject empty workload arrays.
+8. Accept maximum supported input/output token values.
+9. Reject input/output values above calculator limits.
 
-## API payload, privacy and HTML — api/security.test.mjs (7)
+## API payload, privacy and HTML — `api/security.test.mjs` (7)
 
 1. Public report payload allow-lists fields and excludes email/company details.
 2. Reject negative or unbounded report totals.
@@ -40,4 +46,4 @@ The current CI suite contains 27 unit tests: 13 cost-engine, 7 intake parser, an
 6. Escape all HTML special characters.
 7. Render an OG SVG fallback with formatted annual savings.
 
-The production OG endpoint now uses @vercel/og to produce PNG. Live endpoint/database/email integrations need a configured Supabase/OpenAI/Resend/Vercel environment and are not covered by these unit tests yet.
+The production OG endpoint uses `@vercel/og` to produce PNG. Live endpoint/database/email integrations require a configured Supabase/OpenAI/Resend/Vercel environment and are not covered by these unit tests yet.
