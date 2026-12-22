@@ -13,7 +13,7 @@ TokenTrim is a multi-workload LLM cost estimator. Engineers enter model, request
 - UUID public report pages with Open Graph/Twitter metadata and a dynamically generated 1200×630 PNG.
 - Vercel Functions and static frontend deployment configuration.
 
-> **Honest status:** The TokenTrim Supabase project has been created in Mumbai, the database migrations have been applied, all four tables have RLS enabled, and the security scan currently reports no findings. The server-side flows still require OpenAI, Resend and Vercel credentials and a live deployment before they can be end-to-end tested. The model catalogue and quality tiers are provisional estimates, not a benchmark-backed guarantee. Actual customer interviews, historic six-day build log, screenshots, and demo must come from real work.
+> **Deployment status:** TokenTrim is deployed on Vercel and linked to this GitHub repository. The production deployment is READY at [tokentrim-tox23veer-7356.vercel.app](https://tokentrim-tox23veer-7356.vercel.app), with Node 22.x and Mumbai (`bom1`) serverless functions. The Supabase project and schema are provisioned in Mumbai; RLS is enabled on all four tables and its security scan reports no findings. Vercel already has `SUPABASE_URL`, `APP_BASE_URL`, and `IP_HASH_SECRET`. The server-side endpoints are **not fully operational yet**: `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, `RESEND_API_KEY`, and `RESEND_FROM_EMAIL` still need to be added privately in Vercel before end-to-end testing. The model catalogue and quality tiers remain provisional; customer interviews, a truthful multi-day build log, screenshots and demo must come from real work. The model catalogue and quality tiers are provisional estimates, not a benchmark-backed guarantee. Actual customer interviews, historic six-day build log, screenshots, and demo must come from real work.
 
 ## Stack
 
@@ -64,15 +64,17 @@ RLS is enabled; no anon/authenticated access policies are created. The service-r
 
 ## Vercel deployment
 
-For a step-by-step checklist, see [DEPLOYMENT.md](DEPLOYMENT.md).
+The GitHub-linked Vercel project is already deployed. See [DEPLOYMENT.md](DEPLOYMENT.md) for remaining environment setup and end-to-end verification.
 
-1. Push this repository to GitHub and import jumpmanadi/tokentrim into Vercel.
-2. Select the Other framework preset; keep build command npm run build and output directory dist.
-3. Add every variable from .env.example to Vercel Project → Settings → Environment Variables for Production and Preview as appropriate.
-4. Verify the sender domain in Resend and use that exact sender in RESEND_FROM_EMAIL.
-5. Run the Supabase migration before testing the API.
-6. Deploy, then test the home page, AI intake, report save, a UUID report URL, the API OG image, and an email receipt with test data.
-7. Capture three genuine screenshots and record a real walkthrough after the live environment works.
+- Production URL: https://tokentrim-tox23veer-7356.vercel.app
+- Git provider/repository: GitHub · jumpmanadi/tokentrim
+- Production branch: main
+- Build command: npm run build
+- Output directory: dist
+- Node.js: 22.x
+- Serverless function region: bom1 (Mumbai)
+
+Before the API is operational, add the remaining server-only Supabase, OpenAI and Resend environment variables in Vercel and redeploy.
 
 ## Commands
 
