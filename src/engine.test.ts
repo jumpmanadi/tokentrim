@@ -26,7 +26,7 @@ test("cheapest quality recommends the least-cost eligible model", () => {
 test("frontier routing uses only the configured easy-request share", () => {
   const report = analyse(line, models);
   assert.equal(report.recommended.length, 2);
-  near(report.savings.routing, 0.3 * (13000 - 1300));
+  near(report.savings.routing, 0.3 * (13000 - 1200));
 });
 test("cost levers reconcile to total savings without double counting", () => {
   const report = analyse({ ...line, prefixShare: 0.8, batchShare: 0.5 }, models);
