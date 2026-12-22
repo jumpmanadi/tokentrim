@@ -1,0 +1,68 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { analyse, type Line, type Model, type Tier } from "./engine.ts";
+
+const tiers = (tier: Tier) => ({
+  chat: tier, classification: tier, summarisation: tier, code: tier, rag: tier, agentic: tier,
+});
+const models: Model[] = [
+  { id: "frontier", tiers: tiers(3), input: 10, output: 30, cacheRead: 1, cacheWrite: 10, batchDiscount: 0.5 },
+  { id: "mid", tiers: tiers(2), input: 1, output: 2, cacheRead: 0.1, cacheWrite: 1, batchDiscount: 0.5 },
+  { id: "small", tiers: tiers(1), input: 0.2, output: 0.4 },
+];
+const line: Line = {
+  modelId: "frontier", requests: 1_000_000, inputTokens: 1000, outputTokens: 100,
+  task: "chat", quality: "frontier", prefixShare: 0, batchShare: 0,
+};
+const near = (actual: number, expected: number) =>
+  assert.ok(Math.abs(actual - expected) < 1e-6, `${actual} != ${expected}`);
+const sum = (record: Record<string, number>) => Object.values(record).reduce((a, b) => a + b, 0);
+
+test("current cost uses list input and output prices", () => near(analyse(line, models).current, 13000));
+test("cheapest quality recommends the least-cost eligible model", () => {
+  const report = analyse({ ...line, quality: "cheapest" }, models);
+  assert.equal(report.recommended[0]!.id, "small");
+});
+test("frontier routing uses only the configured easy-request share", () => {
+  const report = analyse(line, models);
+  assert.equal(report.recommended.length, 2);
+  near(report.savings.routing, 0.3 * (13000 - 1300));
+});
+test("cost levers reconcile to total savings without double counting", () => {
+  const report = analyse({ ...line, prefixShare: 0.8, batchShare: 0.5 }, models);
+  near(sum(report.savings), report.current - report.optimised);
+});
+test("cache and batch discounts do not stack when model says not to", () => {
+  const noStack = [{ ...models[0]!, batchStacksWithCache: false }];
+  const report = analyse({ ...line, prefixShare: 1, batchShare: 1 }, noStack);
+  near(report.savings.batch, 0);
+});
+test("no cache savings are applied to a replacement model without cache pricing", () => {
+  const report = analyse({ ...line, quality: "cheapest", prefixShare: 0.9 }, models);
+  near(report.savings.caching, 0);
+});
+test("unknown current model is rejected", () => {
+  assert.throws(() => analyse({ ...line, modelId: "missing" }, models), /Unknown model/);
+});
+test("invalid workload values are rejected", () => {
+  assert.throws(() => analyse({ ...line, requests: -1 }, models), /Invalid workload/);
+  assert.throws(() => analyse({ ...line, prefixShare: 1.1 }, models), /Invalid workload/);
+});
+test("routing candidate must meet minimum task tier", () => {
+  const custom = [
+    models[0]!,
+    { ...models[2]!, input: 0.001, tiers: tiers(1) },
+    models[1]!,
+  ];
+  const report = analyse(line, custom);
+  assert.equal(report.recommended[1]!.id, "mid");
+});
+test("invalid model price is rejected", () => {
+  assert.throws(() => analyse(line, [{ ...models[0]!, input: Number.NaN }]), /Invalid model catalogue/);
+});
+test("negative cached price is rejected", () => {
+  assert.throws(() => analyse(line, [{ ...models[0]!, cacheRead: -1 }]), /Invalid model catalogue/);
+});
+test("invalid batch discount is rejected", () => {
+  assert.throws(() => analyse(line, [{ ...models[0]!, batchDiscount: 2 }]), /Invalid model catalogue/);
+});
