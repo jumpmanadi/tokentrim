@@ -33,8 +33,8 @@ export function parseIntake(raw: string, modelIds: string[]): IntakeResult {
     const checks: Record<keyof Line, boolean> = {
       modelId: typeof l?.modelId === "string" && modelIds.includes(l.modelId),
       requests: isNum(l?.requests, 1, 1e10),
-      inputTokens: isNum(l?.inputTokens, 1, 2e6),
-      outputTokens: isNum(l?.outputTokens, 0, 2e5),
+      inputTokens: isNum(l?.inputTokens, 1, 100_000),
+      outputTokens: isNum(l?.outputTokens, 0, 16_000),
       task: TASKS.includes(l?.task),
       quality: QUALITIES.includes(l?.quality),
       prefixShare: isNum(l?.prefixShare, 0, 1),
