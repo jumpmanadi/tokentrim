@@ -26,6 +26,8 @@ export default async function handler(req, res) {
         company_name: clean(body.companyName, 120),
         role: clean(body.role, 100),
         monthly_spend_band: spend,
+        wants_contact: body.wantsContact === true,
+        wants_price_alert: body.wantsPriceAlert === true,
       }),
     });
     const base = (process.env.APP_BASE_URL || `https://${req.headers.host}`).replace(/\/$/, "");
