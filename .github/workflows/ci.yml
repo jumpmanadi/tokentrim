@@ -12,7 +12,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22.13.0
-      - name: Lint generated JavaScript and build script
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
+      - name: Lint browser, build and serverless modules
         run: npm run lint
       - name: Type-check application TypeScript
         run: npm run typecheck
