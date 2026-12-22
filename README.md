@@ -13,7 +13,7 @@ TokenTrim is a multi-workload LLM cost estimator. Engineers enter model, request
 - UUID public report pages with Open Graph/Twitter metadata and a dynamically generated 1200×630 PNG.
 - Vercel Functions and static frontend deployment configuration.
 
-> **Deployment status:** TokenTrim is deployed on Vercel and linked to this GitHub repository. The production deployment is READY at [tokentrim-tox23veer-7356.vercel.app](https://tokentrim-tox23veer-7356.vercel.app), with Node 22.x and Mumbai (`bom1`) serverless functions. The Supabase project and schema are provisioned in Mumbai; RLS is enabled on all four tables and its security scan reports no findings. Vercel already has `SUPABASE_URL`, `APP_BASE_URL`, and `IP_HASH_SECRET`. The server-side endpoints are **not fully operational yet**: `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, `RESEND_API_KEY`, and `RESEND_FROM_EMAIL` still need to be added privately in Vercel before end-to-end testing. The model catalogue and quality tiers remain provisional; customer interviews, a truthful multi-day build log, screenshots and demo must come from real work. The model catalogue and quality tiers are provisional estimates, not a benchmark-backed guarantee. Actual customer interviews, historic six-day build log, screenshots, and demo must come from real work.
+> **Deployment status:** TokenTrim is deployed on Vercel and linked to this GitHub repository. The production deployment is READY at [tokentrim-tox23veer-7356.vercel.app](https://tokentrim-tox23veer-7356.vercel.app), with Node 22.x and Mumbai (`bom1`) serverless functions. The Supabase project and schema are provisioned in Mumbai; RLS is enabled on all four tables and its security scan reports no findings. Vercel already has `SUPABASE_URL`, `APP_BASE_URL`, and `IP_HASH_SECRET`. The server-side endpoints are **not fully operational yet**: `SUPABASE_SECRET_KEY`, `OPENAI_API_KEY`, `RESEND_API_KEY`, and `RESEND_FROM_EMAIL` still need to be added privately in Vercel before end-to-end testing. The model catalogue and quality tiers remain provisional; customer interviews, a truthful multi-day build log, screenshots and demo must come from real work. The model catalogue and quality tiers are provisional estimates, not a benchmark-backed guarantee. Actual customer interviews, historic six-day build log, screenshots, and demo must come from real work.
 
 ## Stack
 
@@ -42,7 +42,7 @@ See .env.example:
 | Variable | Purpose |
 |---|---|
 | SUPABASE_URL | Supabase project URL |
-| SUPABASE_SERVICE_ROLE_KEY | Server-only service role key; never expose to browser |
+| SUPABASE_SECRET_KEY | Current Supabase Secret API key (sb_secret_...); server-only, never expose to browser |
 | OPENAI_API_KEY | Server-only key for plain-English intake |
 | RESEND_API_KEY | Server-only key for transactional email |
 | RESEND_FROM_EMAIL | Sender address on a verified Resend domain |
