@@ -4,7 +4,7 @@ export const MODEL_IDS = [
   "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna",
   "claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5",
   "gemini-4-carbon", "gemini-3.8-flash", "gemini-3.5-flash-lite",
-  "mistral-large-4-0", "mistral-5-flash", "mistral-small-4-0-26-03", "mistral-5-nano",
+  "mistral-large-4-0", "mistral-5-flash", "mistral-small-2603", "mistral-5-nano",
   "deepseek-v4-pro", "deepseek-flash",
   "openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b",
 ];
