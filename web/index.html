@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estimate your LLM API bill and explore model routing, caching, and batch savings.">
+<meta name="theme-color" content="#0b1020">
+<title>TokenTrim — LLM Cost Optimizer</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 Inter,ui-sans-serif,system-ui,sans-serif;background:#0b1020;color:#e8edf8}
+*{box-sizing:border-box}body{max-width:1100px;margin:0 auto;padding:36px 20px;background:radial-gradient(ellipse at 12% 0%,#17294a 0,transparent 42%),#0b1020}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:42px}.brand{font-weight:800;letter-spacing:-.04em;font-size:1.5rem}.brand span{color:#7cdbbd}
+.hero{max-width:760px;margin:0 auto 34px;text-align:center}.eyebrow{color:#7cdbbd;text-transform:uppercase;font-size:.75rem;letter-spacing:.14em;font-weight:700}.hero h1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.055em;margin:.6rem 0 1rem}.muted{color:#9eabc2}.panel,fieldset,article{background:#111a2d;border:1px solid #273650;border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 12px 40px #0002}fieldset legend{font-weight:700;padding:0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{display:block;color:#aebbd0;font-size:.85rem}input,select,button{font:inherit;width:100%;border-radius:9px;border:1px solid #344663;background:#0c1425;color:#f2f5fb;padding:10px;margin-top:5px}input:focus,select:focus,button:focus-visible{outline:2px solid #7cdbbd;outline-offset:2px}button{width:auto;cursor:pointer;background:#7cdbbd;border-color:#7cdbbd;color:#08131b;font-weight:700;padding:10px 16px}button.secondary{background:#1a2940;color:#e8edf8;border-color:#344663}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metric{padding:16px;border:1px solid #293a56;border-radius:12px;background:#0c1425}.metric small{display:block;color:#9eabc2}.metric strong{font-size:1.6rem;letter-spacing:-.04em}.big{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;color:#7cdbbd}.bar{height:9px;background:#293a56;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:#7cdbbd}.options{color:#aebbd0;font-size:.9rem}footer{color:#7f8da5;font-size:.8rem;margin:28px 0}
+@media(max-width:600px){body{padding:22px 14px}.panel,fieldset,article{padding:15px}header{margin-bottom:24px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Token<span>Trim</span></div><div class="muted">LLM cost clarity</div></header>
+<section class="hero"><div class="eyebrow">Know what your workload should cost</div><h1>Stop overpaying for every token.</h1><p class="muted">Compare models and estimate savings from better routing, prompt caching, and batch processing.</p></section>
+<main>
+<section class="panel"><h2>Your workloads</h2><p class="muted">Estimates are calculated locally. Review each assumption before using the result to make a production change.</p><form id="form"></form><div class="actions"><button id="add" type="button">Add workload</button></div></section>
+<section id="results" class="panel" aria-live="polite" aria-atomic="true"></section>
+</main>
+<footer>Estimates only. Prices and model quality can change; validate current provider terms and benchmark your own prompts before switching.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
