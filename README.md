@@ -7,7 +7,7 @@ TokenTrim is a multi-workload LLM cost estimator. Engineers enter model, request
 - Responsive workload calculator with browser persistence and add/remove workload lines.
 - Plain-English intake through a server-side OpenAI Responses API call using strict JSON Schema output. Extracted fields are marked as inferred and must be reviewed and confirmed before cost calculation.
 - Deterministic TypeScript cost engine; LLM output never calculates cost.
-- 33 unit tests covering cost arithmetic, lever reconciliation, model quality constraints, token limits, intake validation, report privacy, and HTML rendering.
+- 34 unit tests covering cost arithmetic, lever reconciliation, model quality constraints, token limits, intake validation, report privacy, and HTML rendering.
 - Supabase-backed public reports and private leads, endpoint-scoped per-IP rate limits, and a server-side daily AI budget reservation capped at $5.
 - Resend email delivery when configured.
 - UUID public report pages with Open Graph/Twitter metadata and a dynamically generated 1200×630 PNG.
