@@ -51,7 +51,7 @@ export async function extractWorkloads(description, modelIds) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_INTAKE_MODEL || "gpt-6-luna",
+        model: "gpt-6-luna",
         max_output_tokens: 1600,
         input: [
           { role: "system", content: buildSystemPrompt(modelIds) },
