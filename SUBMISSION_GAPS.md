@@ -15,7 +15,8 @@ This checklist separates code committed to the repository from features verified
 - [x] UUID public report pages; public payload excludes email/company details and displays workload volumes and savings.
 - [x] Dynamic 1200×630 PNG OG endpoint and OG/X metadata.
 - [x] High-savings contact opt-in and low-savings future-price-alert interest flag. Automated price-change emails are not yet implemented.
-- [ ] Live environment configuration and end-to-end tests using real Supabase/OpenAI/Resend resources.
+- [x] Supabase project provisioned in Mumbai; both database migrations applied; four tables verified with RLS enabled; function grants verified; Supabase security scan reports no findings.
+- [ ] Configure OpenAI, Resend and Vercel environment variables and run live end-to-end API tests.
 - [ ] Lighthouse mobile score verification: performance 85+, accessibility 90+, best practices 90+.
 - [ ] Real Vercel production deployment and public URL.
 
@@ -40,7 +41,7 @@ This checklist separates code committed to the repository from features verified
 
 ## External setup required
 
-1. Create a Supabase project and run `supabase/migrations/202612220001_init.sql` in the Supabase SQL Editor.
+1. Supabase project `tokentrim` is already created (`bdksncllxkxokipzxgcp`, Mumbai). The initial schema and RLS-trigger hardening migrations are already applied. For any fresh project, run the SQL files in `supabase/migrations/` in timestamp order.
 2. Add every variable in `.env.example` to Vercel Project Settings → Environment Variables. Keep service-role and provider keys server-side; never put secrets in Git or browser code.
 3. Create an OpenAI API key with access to the pinned intake model.
 4. Verify a sender domain in Resend and configure `RESEND_FROM_EMAIL`.
