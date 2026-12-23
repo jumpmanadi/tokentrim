@@ -2,7 +2,9 @@
   "name": "tokentrim",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "test": "node --experimental-strip-types --test src/engine.test.ts src/intake.test.ts api/*.test.mjs",
     "build": "node build.mjs",
