@@ -2,7 +2,7 @@
 
 Run with Node.js 22.13+ using `npm test`.
 
-The current CI suite contains **34 unit tests**: 18 cost-engine, 9 intake-parser, and 7 report/privacy tests.
+The current CI suite contains **39 unit tests**: 18 cost-engine, 9 intake-parser, 7 report/privacy, and 5 email-routing tests.
 
 ## Cost engine — `src/engine.test.ts` (18)
 
@@ -48,3 +48,12 @@ The current CI suite contains **34 unit tests**: 18 cost-engine, 9 intake-parser
 7. Render an OG SVG fallback with formatted annual savings.
 
 The production OG endpoint uses `@vercel/og` to produce PNG. Live endpoint/database/email integrations require a configured Supabase/OpenAI/Resend/Vercel environment and are not covered by these unit tests yet.
+
+
+## Email routing — `api/email.test.mjs` (5)
+
+1. Shared Resend test sender routes to the configured account inbox.
+2. Shared sender never routes to the customer's submitted address.
+3. Test mode fails closed if the account recipient is missing or invalid.
+4. Verified custom sender routes to the customer's submitted address.
+5. Missing sender disables email without affecting report saving.
