@@ -1,4 +1,5 @@
 import { consumeRateLimit, env, json, method, readJson, supabase, validateEmail } from "./_lib/config.mjs";
+import { resolveEmailDelivery } from "./_lib/email.mjs";
 
 const allowedSpendBands = ["under-100", "100-1000", "1000-5000", "5000-20000", "20000-plus", "prefer-not-to-say"];
 const clean = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : null;
@@ -32,8 +33,16 @@ export default async function handler(req, res) {
     });
     const base = env("APP_BASE_URL").replace(/\/$/, "");
     const reportUrl = `${base}/r/${reportId}`;
+    const delivery = resolveEmailDelivery({
+      from: process.env.RESEND_FROM_EMAIL,
+      customerEmail: email,
+      testRecipient: process.env.RESEND_TEST_RECIPIENT,
+    });
     let emailSent = false;
-    if (process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL) {
+    if (process.env.RESEND_API_KEY && delivery.canSend) {
+      const testNotice = delivery.mode === "test"
+        ? "<p><strong>Testing mode:</strong> this email was sent to the Resend account owner's inbox. The customer's submitted email remains stored privately; customer email delivery requires a verified sender domain.</p>"
+        : "";
       const mail = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -42,16 +51,23 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           from: process.env.RESEND_FROM_EMAIL,
-          to: [email],
-          subject: "Your TokenTrim cost report",
-          html: `<p>Your TokenTrim report is ready.</p><p><a href="${reportUrl}">View your shareable report</a></p><p>Estimates are illustrative; verify pricing and quality before changing production traffic.</p>`,
-          text: `Your TokenTrim report is ready: ${reportUrl}`,
+          to: [delivery.to],
+          subject: delivery.mode === "test" ? "TokenTrim test — report link" : "Your TokenTrim cost report",
+          html: `<p>Your TokenTrim report is ready.</p><p><a href="${reportUrl}">View your shareable report</a></p>${testNotice}<p>Estimates are illustrative; verify pricing and quality before changing production traffic.</p>`,
+          text: `Your TokenTrim report is ready: ${reportUrl}${delivery.mode === "test" ? "\\n\\nTesting mode: sent to the Resend account owner's inbox. Customer delivery requires a verified sender domain." : ""}`,
         }),
       });
       emailSent = mail.ok;
       if (!mail.ok) console.error("Resend delivery failed", mail.status, (await mail.text()).slice(0, 250));
+    } else if (delivery.mode === "test_unconfigured") {
+      console.warn("Resend test mode is selected but RESEND_TEST_RECIPIENT is missing or invalid.");
     }
-    return json(res, 201, { saved: Boolean(leads?.[0]?.id), emailSent, reportUrl });
+    return json(res, 201, {
+      saved: Boolean(leads?.[0]?.id),
+      emailSent,
+      emailMode: delivery.mode,
+      reportUrl,
+    });
   } catch (error) {
     console.error("Lead capture failed", error);
     return json(res, 503, { error: "Unable to save this lead right now. Your report can still be shared using its report link." });
