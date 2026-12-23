@@ -61,7 +61,11 @@ export async function extractWorkloads(description, modelIds) {
       }),
     });
     const data = await response.json();
-    if (!response.ok) throw new Error(data?.error?.message || "AI provider request failed");
+    if (!response.ok) {
+      const code = data?.error?.code ? ` [${String(data.error.code).slice(0, 80)}]` : "";
+      const type = data?.error?.type ? ` (${String(data.error.type).slice(0, 60)})` : "";
+      throw new Error(`OpenAI API HTTP ${response.status}${code}${type}: ${String(data?.error?.message || "Provider request failed").slice(0, 220)}`);
+    }
     if (data.status === "incomplete") throw new Error("AI response was incomplete");
     if (data.output_text) return JSON.parse(data.output_text);
     const text = data.output?.flatMap((item) => item.content || [])
