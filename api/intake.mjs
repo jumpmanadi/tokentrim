@@ -49,6 +49,9 @@ export default async function handler(req, res) {
     return json(res, 200, { lines, provider: "openai", inferredReviewRequired: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown error";
+    const errorName = error instanceof Error ? error.name : "UnknownError";
+    // Log only provider/database failure metadata; never log the prompt or credentials.
+    console.error("[api/intake] request failed", { errorName, message: message.slice(0, 240) });
     const status = message.includes("too large") ? 413 : 503;
     return json(res, status, { error: "AI intake is unavailable. Continue with manual entry.", detail: message.slice(0, 180) });
   }
