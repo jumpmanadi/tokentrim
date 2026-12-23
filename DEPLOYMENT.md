@@ -15,7 +15,7 @@ The migration creates the public-safe report table, private lead table, hashed-I
 ## 2. Create provider credentials
 
 - OpenAI: create an API key with access to the pinned `gpt-6-luna` Responses API model.
-- Resend: create an API key, add and verify a sending domain, and choose a sender address on that verified domain.
+- Resend: create an API key with Sending access. A custom domain is not required for initial testing: use `onboarding@resend.dev` and send only to the email address associated with the Resend account. Verify a custom domain later to send to customers.
 - Generate a random `IP_HASH_SECRET` with at least 32 characters.
 
 Never use a `NEXT_PUBLIC_` prefix for these values.
@@ -39,7 +39,8 @@ Open Vercel Project → Settings → Environment Variables and add the four rema
 | `SUPABASE_SECRET_KEY` | Supabase Secret API key (starts with sb_secret_) |
 | `OPENAI_API_KEY` | Server-side OpenAI API key |
 | `RESEND_API_KEY` | Resend API key |
-| `RESEND_FROM_EMAIL` | For example `TokenTrim <reports@your-verified-domain.com>` |
+| `RESEND_FROM_EMAIL` | `onboarding@resend.dev` for no-domain testing; otherwise a sender on your verified domain |
+| `RESEND_TEST_RECIPIENT` | The exact email address associated with your Resend account; only used for `onboarding@resend.dev`. |
 | `APP_BASE_URL` | Already configured: `https://tokentrim-tox23veer-7356.vercel.app` |
 | `IP_HASH_SECRET` | Already configured as a Vercel sensitive variable |
 
@@ -56,7 +57,7 @@ Use test data only; do not enter customer prompts, secrets, or personal data.
 5. Save a report with a test email. Confirm the private lead row is stored and the page returns a UUID report URL.
 6. Open the `/r/<uuid>` URL in a private/incognito browser. Confirm the report is visible but the email and company name are absent.
 7. Open `/api/og/<uuid>` and confirm the response is a 1200×630 PNG. Use a social preview debugger to check OG and X/Twitter metadata.
-8. Check the test inbox for the Resend report email.
+8. With `onboarding@resend.dev`, check the Resend account owner's inbox (not the visitor's submitted address) for the test receipt. The visitor's lead email remains stored privately in Supabase.
 9. Inspect Vercel function logs for unexpected 4xx/5xx errors. Do not intentionally exhaust the $5 daily AI budget in production; the SQL budget ledger can be inspected safely in Supabase.
 10. Run Lighthouse on the deployed mobile URL and save the actual report.
 
