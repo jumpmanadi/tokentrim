@@ -218,8 +218,12 @@ function renderResults() {
         const leadData = await leadResponse.json();
         if (!leadResponse.ok) throw new Error(leadData.error || "The report was saved, but email details could not be stored.");
         status.textContent = leadData.emailSent
-          ? "Saved! A copy of the report link has been emailed to you."
-          : "Report saved and share link created. Email delivery is not configured yet; use the link above.";
+          ? leadData.emailMode === "test"
+            ? "Report and lead saved. A Resend test email was sent to your Resend account inbox; customer delivery requires a verified sender domain."
+            : "Saved! A copy of the report link has been emailed to you."
+          : leadData.emailMode === "test_unconfigured"
+            ? "Report saved. Add RESEND_TEST_RECIPIENT with your Resend account email to send a test message to yourself; customer delivery requires a verified sender domain."
+            : "Report saved and share link created. Email delivery is not configured yet; use the link above.";
       } catch (error) {
         status.textContent = error instanceof Error ? error.message : "Unable to save report";
       } finally {
