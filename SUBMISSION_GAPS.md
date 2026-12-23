@@ -10,13 +10,14 @@ This checklist separates code committed to the repository from features verified
 - [x] Deterministic cost engine with ordered downgrade, routing, caching, batch and committed-capacity levers.
 - [ ] Model catalogue/pricing requires final task-by-task benchmark validation. Provider source links and a per-task tier vector are recorded, but published scores and representative prompt-evaluation results have not been gathered for every placement.
 - [x] Supabase schema and server API for public-safe reports and private leads.
-- [x] Resend transactional email integration code.
+- [x] Resend transactional email integration code, including safe shared-sender testing to the Resend account inbox without a custom domain.
+- [ ] Verified custom sender domain for sending report emails to arbitrary customer addresses.
 - [x] Endpoint-scoped hashed-IP rate limits and an atomic $5/day UTC AI budget reservation.
 - [x] UUID public report pages; public payload excludes email/company details and displays workload volumes and savings.
 - [x] Dynamic 1200×630 PNG OG endpoint and OG/X metadata.
 - [x] High-savings contact opt-in and low-savings future-price-alert interest flag. Automated price-change emails are not yet implemented.
 - [x] Supabase project provisioned in Mumbai; both database migrations applied; four tables verified with RLS enabled; function grants verified; Supabase security scan reports no findings.
-- [ ] Add the remaining server-only variables in Vercel: SUPABASE_SECRET_KEY, OPENAI_API_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL. SUPABASE_URL, APP_BASE_URL and IP_HASH_SECRET are already configured.
+- [ ] Configure `RESEND_FROM_EMAIL=onboarding@resend.dev` and `RESEND_TEST_RECIPIENT` as the Resend account email for temporary tests. SUPABASE_URL, APP_BASE_URL, IP_HASH_SECRET, SUPABASE_SECRET_KEY, OPENAI_API_KEY and RESEND_API_KEY are present in Vercel Production.
 - [ ] Run live end-to-end API tests after credentials are added.
 - [ ] Lighthouse mobile score verification: performance 85+, accessibility 90+, best practices 90+.
 - [x] Vercel project linked to jumpmanadi/tokentrim; production deployment READY at https://tokentrim-tox23veer-7356.vercel.app. Node 22.x and serverless functions in Mumbai (bom1).
@@ -28,7 +29,7 @@ This checklist separates code committed to the repository from features verified
 - [x] ARCHITECTURE.md.
 - [ ] BUILD_LOG.md — one truthful entry per day. Day 1 is recorded from 2026-12-22; remaining days are future placeholders and must be completed after actual work.
 - [ ] RETRO.md — a factual draft exists; prompt-breakage example and personal self-ratings still need the student's own verified experience.
-- [x] TESTS.md — 34 unit tests (18 cost-engine, 9 intake-parser, 7 report/privacy).
+- [x] TESTS.md — 39 unit tests (18 cost-engine, 9 intake-parser, 7 report/privacy, 5 email-routing).
 - [x] .github/workflows/ci.yml — runs dependency installation, lint, TypeScript check, unit tests and build on every push/PR to main. Check the Actions tab for the status on the current HEAD.
 - [ ] PRICING_SOURCES.md — official source URLs, per-model values and pricing interactions are documented; exact API access, model availability, storage fees and price changes still require rechecking before submission.
 - [ ] MODEL_TIERS.md — task-specific provider-doc evidence and vectors are documented; the matrix remains provisional until benchmark scores or representative prompt evaluations are collected.
